@@ -1,17 +1,46 @@
+import next from "next";
+import { randomBytes } from "node:crypto";
+import { parsePayroll } from "./payroll.mjs";
+import { doctor, validateRef, compareRows } from "./operator.mjs";
 import { createServer } from "node:http";
 import { fork } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { init, read, fund, inspect } from "./stellar.mjs";
+import { existsSync } from "node:fs";
+import { init, read, fund, inspect, key, save, fundRows } from "./stellar.mjs";
 const url = "http://127.0.0.1:4177",
   path = ".private/current.json";
+const app = next({
+  dev: process.argv.includes("--dev"),
+  hostname: "127.0.0.1",
+  port: 4177,
+});
+await app.prepare();
+const handle = app.getRequestHandler();
+const store = ".private/console.json";
+const history = existsSync(store) ? read(store) : [];
+const sample = read("evidence/run.json");
+sample.name = "Contractor payroll";
+sample.events.reverse();
+let checked,
+  accounts = [];
+function persist() {
+  if (!snapshot) return;
+  const entry = { ...snapshot, events, checked };
+  const index = history.findIndex((b) => b.id === snapshot.id);
+  if (index >= 0) history[index] = entry;
+  else history.unshift(entry);
+  save(store, history);
+}
 let worker,
   busy = false,
-  events = [],
+  events =
+    history.find((b) => b.id === (existsSync(path) ? read(path).id : null))
+      ?.events ?? [],
   job = "",
   ready = false;
 function note(message, data = {}) {
-  events.unshift({ message, ...data });
-  events.length = Math.min(events.length, 60);
+  events.unshift({ message, time: Date.now(), mode: job, ...data });
+  events.length = Math.min(events.length, 160);
+  persist();
 }
 const current = () => (existsSync(path) ? read(path) : null);
 let snapshot = null,
@@ -22,13 +51,22 @@ async function refresh() {
   if (checking) return checking;
   checking = inspect(m)
     .then((s) => {
-      if (current()?.id === m.id) snapshot = { ...m, ...s };
+      if (current()?.id === m.id) {
+        snapshot = { ...m, ...s };
+        checked = Date.now();
+        persist();
+      }
     })
     .finally(() => (checking = null));
   return checking;
 }
 async function action(cmd, body) {
-  if (cmd === "kill" && worker && ["A", "B"].includes(job)) {
+  if (
+    cmd === "kill" &&
+    body.id === snapshot?.id &&
+    worker &&
+    ["A", "B"].includes(job)
+  ) {
     worker.kill("SIGKILL");
     return;
   }
@@ -36,22 +74,44 @@ async function action(cmd, body) {
   busy = true;
   try {
     if (cmd === "setup") {
+      const health = await doctor();
       await init();
+      accounts = Array.from({ length: 8 }, (_, i) =>
+        key("recipient" + i, false).publicKey(),
+      );
       ready = true;
       await refresh();
-      note("Accounts ready");
+      note("Accounts ready", { ledger: health.ledger });
       return;
     }
     if (!ready) throw Error("Initialize accounts first");
     await refresh();
     if (cmd === "fund") {
+      if ((snapshot?.id ?? null) !== (body.id ?? null))
+        throw Error("Batch changed. Refresh before funding.");
       if (snapshot && snapshot.remaining !== "0")
         throw Error("Finish or refund the active batch");
-      await fund(body.amounts);
+      if (
+        typeof body.name !== "string" ||
+        !body.name.trim() ||
+        body.name.length > 64
+      )
+        throw Error("Invalid batch name");
+      if (body.csv) {
+        const rows = parsePayroll(body.csv);
+        const k = key("owner", false);
+        await fundRows(
+          k,
+          { owner: k.publicKey(), id: randomBytes(32).toString("hex") },
+          rows,
+          path,
+        );
+      } else await fund(body.amounts);
+      save(path, { ...current(), name: body.name.trim() });
       events = [];
       snapshot = null;
       await refresh();
-      note("Batch funded");
+      note("Batch funded", { hash: current().funding });
       return;
     }
     if (
@@ -64,7 +124,13 @@ async function action(cmd, body) {
     worker = fork("cli.mjs", [cmd]);
     worker.on("message", (e) => {
       note(e.message, e);
-      if (e.message === "Confirmed")
+      if (
+        [
+          "Confirmed",
+          "Reconciled on ledger",
+          "One confirmed settlement",
+        ].includes(e.message)
+      )
         refresh().catch(() => note("Refresh failed"));
     });
     worker.on("exit", (code, signal) => {
@@ -79,26 +145,28 @@ async function action(cmd, body) {
     busy = false;
   }
 }
-const files = {
-  "/": ["index.html", "text/html"],
-  "/app.js": ["app.js", "text/javascript"],
-  "/style.css": ["style.css", "text/css"],
-};
 createServer(async (req, res) => {
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'" +
+      (process.argv.includes("--dev") ? " 'unsafe-eval'" : "") +
+      "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
   );
+  if (req.headers.host !== new URL(url).host) {
+    res.writeHead(403);
+    res.end();
+    return;
+  }
+  if (!req.url.startsWith("/api/")) return handle(req, res);
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Content-Type", "application/json");
   try {
-    if (req.headers.host !== new URL(url).host) throw Error("Wrong host");
-    if (Object.hasOwn(files, req.url)) {
-      const [file, type] = files[req.url];
-      res.setHeader("Content-Type", type + "; charset=utf-8");
-      return res.end(readFileSync("public/" + file));
-    }
-    if (req.url === "/state") {
+    if (req.headers["x-relay"] !== "console")
+      throw Error("Missing console header");
+    if (req.url === "/api/state" && req.method === "GET") {
       return res.end(
         JSON.stringify({
           snapshot,
@@ -106,6 +174,10 @@ createServer(async (req, res) => {
           job,
           busy,
           ready,
+          accounts,
+          history: history.slice(0, 100),
+          sample,
+          checked,
           contract: read("deployment.json").contract,
         }),
       );
@@ -117,12 +189,41 @@ createServer(async (req, res) => {
     )
       throw Error("Invalid request");
     let raw = "";
+    req.setEncoding("utf8");
     for await (const chunk of req) {
       raw += chunk;
-      if (raw.length > 2048) throw Error("Request too large");
+      if (raw.length > 32768) throw Error("Request too large");
     }
-    if (req.url === "/refresh") await refresh();
-    else await action(req.url.slice(1), JSON.parse(raw));
+    const body = JSON.parse(raw);
+    const cmd = req.url.slice(5);
+    if (cmd === "preview") {
+      return res.end(
+        JSON.stringify({
+          rows: parsePayroll(body.csv).map((r) => ({
+            recipient: r.recipient.toString(),
+            amount: r.amount.toString(),
+            paid: false,
+          })),
+        }),
+      );
+    }
+    if (cmd === "verify") {
+      const ref = validateRef(body);
+      const live = await inspect(ref);
+      if (body.rows) {
+        compareRows(body.rows, live.rows);
+        if (
+          body.rows.some((r, i) => r.paid !== live.rows[i].paid) ||
+          body.remaining !== live.remaining ||
+          body.refunded !== live.refunded ||
+          body.deadline !== live.deadline
+        )
+          throw Error("Snapshot is stale or inconsistent");
+      }
+      return res.end(JSON.stringify({ ...ref, ...live, checked: Date.now() }));
+    }
+    if (cmd === "refresh") await refresh();
+    else await action(cmd, body);
     res.end("{}");
   } catch (e) {
     res.statusCode = 400;

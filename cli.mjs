@@ -7,14 +7,7 @@ import {
   init,
   refund,
 } from "./stellar.mjs";
-const [cmd, path = ".private/current.json"] = process.argv.slice(2);
-const m = read(path);
-function log(message, details = {}) {
-  const event = { message, ...details };
-  if (process.send) process.send(event);
-  else console.log(JSON.stringify(event));
-}
-async function run() {
+export async function run(cmd, m, log) {
   if (cmd === "bootstrap") await init();
   const state = await inspect(m);
   if (cmd === "verify") {
@@ -47,6 +40,7 @@ async function run() {
     log("Refund confirmed", await refund(m));
     return;
   }
+  if (state.refunded !== "0") throw Error("Already refunded");
   const i = state.rows.findIndex((r) => !r.paid);
   if (cmd === "replay") {
     if (i !== -1) throw Error("Finish the batch first");
@@ -103,7 +97,20 @@ async function run() {
     }
   }
 }
-run().catch((e) => {
-  log("Stopped", { error: String(e.message || e).slice(0, 250) });
-  process.exitCode = 1;
-});
+import { pathToFileURL } from "node:url";
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  const [cmd, path = ".private/current.json"] = process.argv.slice(2);
+  const m = read(path);
+  function log(message, details = {}) {
+    const event = { message, ...details };
+    if (process.send) process.send(event);
+    else console.log(JSON.stringify(event));
+  }
+  run(cmd, m, log).catch((e) => {
+    log("Stopped", { error: String(e.message || e).slice(0, 250) });
+    process.exitCode = 1;
+  });
+}

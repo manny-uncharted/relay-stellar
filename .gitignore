@@ -5,3 +5,7 @@ target/
 *.log
 test_snapshots/
 *.csv
+
+.next/
+*.tsbuildinfo
+next-env.d.ts

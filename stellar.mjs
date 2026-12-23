@@ -15,7 +15,9 @@ import {
   mkdirSync,
   existsSync,
   renameSync,
+  lstatSync,
 } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
 import { randomBytes } from "node:crypto";
 export const server = new rpc.Server("https://soroban-testnet.stellar.org", {
@@ -24,39 +26,95 @@ export const server = new rpc.Server("https://soroban-testnet.stellar.org", {
 export const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 export function save(p, data) {
   const tmp = p + "." + randomBytes(8).toString("hex");
-  writeFileSync(tmp, JSON.stringify(data, null, 2) + "\n", { mode: 0o600 });
+  writeFileSync(tmp, JSON.stringify(data, null, 2) + "\n", {
+    mode: 0o600,
+    flag: "wx",
+    flush: true,
+  });
   renameSync(tmp, p);
 }
-export function key(name) {
+export function key(name, create = true) {
+  if (!/^(owner|A|B|recipient[0-7])$/.test(name))
+    throw Error("Unknown account");
+  if (!create && !existsSync(".private/" + name))
+    throw Error(
+      "Missing test signer. Run relay init in the intended working directory.",
+    );
   mkdirSync(".private", { recursive: true, mode: 0o700 });
+  const directory = lstatSync(".private");
+  if (
+    !directory.isDirectory() ||
+    (process.platform !== "win32" && directory.mode & 0o077)
+  )
+    throw Error("Expected a private directory with mode 0700");
   const path = ".private/" + name;
   if (!existsSync(path))
     writeFileSync(path, Keypair.random().secret(), { mode: 0o600, flag: "wx" });
+  const file = lstatSync(path);
+  if (
+    !file.isFile() ||
+    file.nlink !== 1 ||
+    (process.platform !== "win32" && file.mode & 0o077)
+  )
+    throw Error("Expected a private signer file with mode 0600");
   return Keypair.fromSecret(readFileSync(path, "utf8"));
 }
+// Only retry reads. A send timeout is ambiguous and must be reconciled.
+export async function retryRead(fn, wait = sleep) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fn();
+    } catch (e) {
+      const status = e.response?.status ?? e.status;
+      const temporary =
+        [408, 429, 502, 503, 504].includes(status) ||
+        [
+          "ETIMEDOUT",
+          "ECONNRESET",
+          "EAI_AGAIN",
+          "UND_ERR_CONNECT_TIMEOUT",
+        ].includes(e.code ?? e.cause?.code);
+      if (!temporary || attempt >= 2) throw e;
+      await wait(250 * 2 ** attempt + Math.floor(Math.random() * 200));
+    }
+  }
+}
 async function txFor(pub, ops) {
-  const t = new TransactionBuilder(await server.getAccount(pub), {
-    fee: "1000",
-    networkPassphrase: Networks.TESTNET,
-  });
+  const t = new TransactionBuilder(
+    await retryRead(() => server.getAccount(pub)),
+    {
+      fee: "1000",
+      networkPassphrase: Networks.TESTNET,
+    },
+  );
   for (const op of ops) t.addOperation(op);
   return t.setTimeout(90).build();
 }
 export async function prepare(k, op) {
   const t = await txFor(k.publicKey(), Array.isArray(op) ? op : [op]);
   const tx = Array.isArray(op) ? t : await server.prepareTransaction(t);
+  if (BigInt(tx.fee) > 10000000n)
+    throw Error("Fee exceeds the one test XLM per transaction limit");
   tx.sign(k);
   return tx;
 }
 export async function send(tx, notify = () => {}) {
   const hash = Buffer.from(tx.hash()).toString("hex");
-  const result = await server.sendTransaction(tx);
+  let result;
+  try {
+    result = await server.sendTransaction(tx);
+  } catch {
+    throw Error(
+      "Submission outcome unknown. Reconcile on Stellar before retrying: " +
+        hash,
+    );
+  }
   if (!["PENDING", "DUPLICATE"].includes(result.status))
     throw Error("Submission " + result.status + " " + hash);
   notify(hash);
   for (let i = 0; i < 45; i++) {
     await sleep(1000);
-    const receipt = await server.getTransaction(hash);
+    const receipt = await retryRead(() => server.getTransaction(hash));
     if (receipt.status === "FAILED") throw Error("Failed " + hash);
     if (receipt.status === "SUCCESS")
       return {
@@ -122,7 +180,7 @@ export async function deploy() {
       }),
     ),
   );
-  save("deployment.json", {
+  save(fileURLToPath(new URL("./deployment.json", import.meta.url)), {
     contract: deployed.value,
     deploy: deployed.hash,
     upload: upload.hash,
@@ -131,7 +189,9 @@ export async function deploy() {
 }
 function call(m, method, ...args) {
   if (!/^[0-9a-f]{64}$/.test(m.id)) throw Error("Invalid batch ID");
-  return new Contract(read("deployment.json").contract).call(
+  return new Contract(
+    read(new URL("./deployment.json", import.meta.url)).contract,
+  ).call(
     method,
     new Address(m.owner).toScVal(),
     val(Buffer.from(m.id, "hex")),
@@ -179,7 +239,7 @@ export async function fundRows(k, m, rows, path) {
 }
 export async function inspect(m) {
   const t = await txFor(m.owner, [call(m, "get")]);
-  const res = await server.simulateTransaction(t);
+  const res = await retryRead(() => server.simulateTransaction(t));
   if (!res.result) throw Error(res.error || "No batch found");
   return report(decode(res.result.retval));
 }
@@ -194,6 +254,11 @@ export function report(b) {
     0n,
   );
   if (
+    b.rows.length < 1 ||
+    b.rows.length > 32 ||
+    b.paid < 0 ||
+    b.paid >= 2 ** b.rows.length ||
+    (b.remaining > 0n && b.refunded > 0n) ||
     outstanding !== b.remaining + b.refunded ||
     b.remaining < 0n ||
     b.refunded < 0n ||

@@ -19,11 +19,19 @@ npm run demo
 
 Open http://127.0.0.1:4177 and wait for testnet account creation. Friendbot and Stellar RPC must be reachable. First run creates an isolated local treasury, two fee signers and eight recipients in .private/. Never share that directory. Retry setup if the faucet is busy.
 
-1. Fund the suggested 80 test XLM batch. Each comma-separated whole amount goes to a separate generated test account.
-2. Start A. Click **Kill worker** after a Submitted event. The console sends SIGKILL. The transaction may still settle. Refresh the ledger.
-3. Race A and B on one open row. Both prepare before submission. Inspect the competing hashes in the evidence download.
-4. Recover with B. Each new process queries contract state without a local progress database.
-5. Test replay after completion. Each settled row must return contract error 1 in simulation. Download the report before creating another batch.
+1. The first view shows the published testnet example. Click **New payout**, **Review payout**, then **Fund 80 test XLM**. Each comma-separated whole amount goes to a separate generated test account.
+2. Click **Start A**. Click **Kill worker** after a Submitted event. The console sends SIGKILL. The transaction may still settle. Refresh the ledger.
+3. Click **Race A & B** on one open row. Both prepare before submission. Inspect the competing hashes in the evidence download.
+4. Click **Recover with B**. Each new process queries contract state without a local progress database.
+5. Test replay after completion. Each settled row must return contract error 1 in simulation. Export the report and open **Verify evidence** to compare it with Stellar. **Batch history** retains local snapshots across restarts.
+
+## Next.js operator workspace
+
+The App Router frontend uses React, TypeScript, bundled IBM Plex fonts and an SVG settlement map driven by the contract bitmap. The Node server manages the Next request handler and real child processes. Keep it on loopback. It needs a writable persistent working directory. A static export or serverless function cannot supervise these workers. No external database or hosted signing service is required.
+
+Use `npm run dev` for local development or `npm run build` followed by `npm start` for production mode. Use one process per working directory. Browser history shows the latest 100 local batches. The server persists snapshots in .private/console.json. Refresh the ledger to see payments executed outside the console. Historical views are snapshots. Verify them before relying on them.
+
+To test with the server running, install Chromium with `npx playwright install chromium` and run `node tests/browser.mjs`. The optional `--live` flag funds and completes a new 80 test XLM batch and kills a worker. Start with no open batch. Screenshots go to .private/. The CLI remains independently usable without running Next.js.
 
 ## Check the published run
 
@@ -63,16 +71,38 @@ The guarantee is per owner, batch ID and index. A new batch or direct transfer c
 
 Created for Stellar Hacks Full Orbit. New contract, console, CLI and failure harness built with Codex assistance. Uses the public Stellar SDKs. No Veridex service or earlier payment gateway is required.
 
-## Use your own testnet recipients
+## Operator CLI
 
-After account setup, stop the console. Create a UTF-8 CSV with the literal header `recipient,xlm` and one existing Stellar testnet G address and decimal XLM amount per line. Use 1–32 unique accounts, no quoting and up to seven fractional digits. Use a stable 64-character lowercase hexadecimal batch ID from your payout system. Retain it across retries.
+After npm ci, run `./relay.mjs --help` or `npm run relay -- --help`. For a local shell command, add the checked-out directory to your tooling with a shell function. This uses the locked dependency tree and never publishes to a registry.
 
 ```sh
-node payroll.mjs payroll.csv "$BATCH_ID"
-node payroll.mjs payroll.csv "$BATCH_ID" --fund
-node cli.mjs A ".private/$BATCH_ID.json"
-node cli.mjs B ".private/$BATCH_ID.json"
-npm run verify -- ".private/$BATCH_ID.json"
+RELAY_BIN="$PWD/relay.mjs"
+relay() { node "$RELAY_BIN" "$@"; }
+relay doctor
+relay verify evidence/run.json --json
+relay init
 ```
 
-Review the preview in stroops before funding. One test XLM equals 10,000,000 stroops. A second funding attempt with the same owner and ID fails even if the CSV changes. A different ID creates a separate obligation. The console manages its own demo batch independently of these CLI batches.
+The doctor checks the network passphrase and deployed WASM digest. Only init creates accounts in this flow. Keep the working directory private. For payroll, supply a UTF-8 CSV headed `recipient,xlm` with one existing testnet G address and decimal amount per line. Use 1–32 unique accounts and up to seven fractional digits. No quoting. One test XLM equals 10,000,000 stroops.
+
+```sh
+# Generate once for a new obligation set. Save the ID for all retries.
+BATCH_ID=$(openssl rand -hex 32)
+relay plan payroll.csv --id "$BATCH_ID" --out .private/plan.json
+# Review the destination list and total, then enter the displayed checksum.
+read -r CHECKSUM
+relay fund .private/plan.json --confirm "$CHECKSUM"
+relay execute .private/plan.json
+# If A stops, B independently finds open rows.
+relay recover .private/plan.json
+relay export .private/plan.json --out .private/settled.json
+relay verify .private/settled.json --json
+```
+
+The checksum binds testnet, contract, treasury, ID, order, recipients and amounts. The deadline is set at funding time to 24 hours. The funding transaction hash is saved before broadcast. A second fund command checks an existing journal against Stellar and stops on uncertainty. Reusing an existing ID with changed rows is an error. Plans and exports refuse to overwrite files.
+
+To test concurrency, run `relay race PLAN` before execution. To simulate duplicate attempts after completion and before expiry, run `relay replay PLAN`. After expiry use `relay refund PLAN --confirm "$BATCH_ID"` from the original owner directory. Anyone can inspect a batch with `relay status FILE` using just a JSON object containing owner and id.
+
+Use `--json` for newline-delimited events. Exit code 0 indicates command success. A successful status or verify command may still report open obligations. Check remaining and refunded separately. A nonzero exit after submission requires reconciliation. Transient reads have bounded retries. Writes are never blindly retried. The CLI caps fees at one test XLM per transaction.
+
+See [security boundaries and recovery procedures](SECURITY.md). The CLI is available from this repository only. No npm registry package is required.

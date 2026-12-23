@@ -40,3 +40,43 @@ test("CSV preserves stroops and rejects ambiguous amounts or repeated addresses"
   for (const input of ["0", "-1", "0.00000001", "1e4", "1,2", "1\n" + a + ",1"])
     assert.throws(() => parsePayroll(csv + input));
 });
+import { retryRead } from "../stellar.mjs";
+test("transient reads retry twice and deterministic failures propagate immediately", async () => {
+  let count = 0;
+  const skip = async () => {};
+  assert.equal(
+    await retryRead(async () => {
+      if (++count < 3) throw { status: 429 };
+      return 1;
+    }, skip),
+    1,
+  );
+  assert.equal(count, 3);
+  count = 0;
+  await assert.rejects(
+    retryRead(async () => {
+      count++;
+      throw { code: "ECONNRESET" };
+    }, skip),
+  );
+  assert.equal(count, 3);
+  count = 0;
+  await assert.rejects(
+    retryRead(async () => {
+      count++;
+      throw Error("invalid request");
+    }, skip),
+  );
+  assert.equal(count, 1);
+});
+test("out-of-range flags and impossible partial refunds fail verification", () => {
+  const b = {
+    rows: [{ amount: 10n }],
+    paid: 0,
+    remaining: 10n,
+    refunded: 0n,
+    deadline: 9,
+  };
+  assert.throws(() => report({ ...b, paid: 2 }));
+  assert.throws(() => report({ ...b, remaining: 5n, refunded: 5n }));
+});
