@@ -1,0 +1,13 @@
+{
+  "name": "relay-stellar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node cli.mjs verify"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}
