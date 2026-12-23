@@ -62,3 +62,17 @@ This is an unaudited Stellar testnet implementation. No mainnet support, USDC, p
 The guarantee is per owner, batch ID and index. A new batch or direct transfer can duplicate a business obligation. Completion requires available executors, reachable RPC, live or restored contract state and valid recipients. Check ambiguous funding against the saved hash before retrying. Testnet resets invalidate evidence. Production use would require custody controls, independent review, archival monitoring and operational recovery procedures.
 
 Created for Stellar Hacks Full Orbit. New contract, console, CLI and failure harness built with Codex assistance. Uses the public Stellar SDKs. No Veridex service or earlier payment gateway is required.
+
+## Use your own testnet recipients
+
+After account setup, stop the console. Create a UTF-8 CSV with the literal header `recipient,xlm` and one existing Stellar testnet G address and decimal XLM amount per line. Use 1–32 unique accounts, no quoting and up to seven fractional digits. Use a stable 64-character lowercase hexadecimal batch ID from your payout system. Retain it across retries.
+
+```sh
+node payroll.mjs payroll.csv "$BATCH_ID"
+node payroll.mjs payroll.csv "$BATCH_ID" --fund
+node cli.mjs A ".private/$BATCH_ID.json"
+node cli.mjs B ".private/$BATCH_ID.json"
+npm run verify -- ".private/$BATCH_ID.json"
+```
+
+Review the preview in stroops before funding. One test XLM equals 10,000,000 stroops. A second funding attempt with the same owner and ID fails even if the CSV changes. A different ID creates a separate obligation. The console manages its own demo batch independently of these CLI batches.

@@ -30,3 +30,13 @@ test("reject malformed amounts before signing", async () => {
   for (const amounts of [[], [-1], [0], [1.5], [101], Array(9).fill(1), ["1"]])
     await assert.rejects(fund(amounts));
 });
+
+import { parsePayroll } from "../payroll.mjs";
+import { Keypair } from "@stellar/stellar-sdk";
+test("CSV preserves stroops and rejects ambiguous amounts or repeated addresses", () => {
+  const a = Keypair.random().publicKey();
+  const csv = "recipient,xlm\n" + a + ",";
+  assert.equal(parsePayroll(csv + "10.0000001")[0].amount, 100000001n);
+  for (const input of ["0", "-1", "0.00000001", "1e4", "1,2", "1\n" + a + ",1"])
+    assert.throws(() => parsePayroll(csv + input));
+});

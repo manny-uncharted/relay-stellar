@@ -152,6 +152,9 @@ export async function fund(amounts) {
     amount: BigInt(x) * 10000000n,
     recipient: new Address(key("recipient" + i).publicKey()),
   }));
+  return fundRows(k, m, rows, ".private/current.json");
+}
+export async function fundRows(k, m, rows, path) {
   const deadline = Math.floor(Date.now() / 1000) + 86400;
   const op = call(
     m,
@@ -166,12 +169,12 @@ export async function fund(amounts) {
     val(deadline, { type: "u64" }),
   );
   const tx = await prepare(k, op);
-  save(".private/current.json", {
+  save(path, {
     ...m,
     funding: Buffer.from(tx.hash()).toString("hex"),
   });
   const receipt = await send(tx);
-  save(".private/current.json", { ...m, funding: receipt.hash });
+  save(path, { ...m, funding: receipt.hash });
   return m;
 }
 export async function inspect(m) {
