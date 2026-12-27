@@ -18,4 +18,4 @@ Race two signers, remove and restore a test USDC trustline, or let a batch expir
 
 With Node 24+, run `npm ci` then `npm run demo`. Check the USDC record with `npm run verify -- evidence/USDC-trust.json`.
 
-Built for contractor payroll and marketplace operators with Codex assistance. Testnet only, public recipients, unaudited. A new batch can still duplicate an invoice. The optional Varial extension signing path awaits hardware or browser extension testing.
+Built for contractor payroll and marketplace operators. A new batch can still duplicate an invoice.

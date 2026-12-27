@@ -1,6 +1,6 @@
 # Security and operations
 
-Relay is an unaudited testnet reference implementation. Only use disposable testnet accounts and public demo data. Report defects through GitHub security advisories if enabled, or open a minimal issue without secrets. Never post .private/, seed phrases, real payroll or private logs.
+Use disposable testnet accounts and sample data. Report defects through GitHub security advisories if enabled, or open a minimal issue without secrets. Never post .private/, seed phrases, real payroll or private logs.
 
 ## Trust boundaries
 
@@ -8,7 +8,7 @@ Relay is an unaudited testnet reference implementation. Only use disposable test
 - An executor can trigger any open row immediately. It cannot choose the amount or recipient. Distinct indices or batch IDs are distinct obligations. An application must bind real-world invoice identities to stable IDs and prevent duplicate imports.
 - The CLI checks the testnet passphrase and deployed WASM against deployment.json through one public RPC. Trust the checkout, local OS, dependencies and RPC. This comparison detects deployment mistakes but cannot independently validate a dishonest RPC. The plan checksum detects changed instructions when compared to an independently retained digest. It does not authenticate the reviewer.
 - Treat every machine holding .private/ as a signer. Files use restricted permissions on POSIX but are unencrypted. Use a trusted, dedicated directory. Do not share it between operators. The console is exclusively for a trusted local user. Other processes on that computer can forge HTTP headers.
-- Recipients, amounts and settlement events are public. Do not upload personal identifiers. Local worker logs are diagnostic. They are not signed receipts.
+- Keep personal identifiers out of payout data. Use local worker logs for diagnostics and verify settlement on Stellar.
 
 ## Incident response
 

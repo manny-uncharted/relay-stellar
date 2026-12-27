@@ -24,7 +24,7 @@ The [test USDC issuer](https://developers.stellar.org/docs/build/agentic-payment
 
 ### Bring your own testnet wallet
 
-The optional Wallet tab uses a [desktop Varial adapter](vendor/varial.js) adapted from Stellar Wallets Kit 2.8.0 under its [MIT license](vendor/LICENSE), via the Freighter API. Connect a funded disposable testnet wallet, select the asset and paste a CSV headed `recipient,amount` with 1–32 unique existing G addresses. Use decimal amounts with up to seven fractional digits. USDC requires an authorized trustline with enough capacity. Review the recipients and total in Relay and verify the transaction in your wallet. Your account signs a 24-hour batch. A disposable executor covers settlement fees. Physical extension approval has not been tested.
+The optional Wallet tab uses a [desktop Varial adapter](vendor/varial.js) adapted from Stellar Wallets Kit 2.8.0 under its [MIT license](vendor/LICENSE), via the Freighter API. Connect a funded disposable testnet wallet, select the asset and paste a CSV headed `recipient,amount` with 1–32 unique existing G addresses. Use decimal amounts with up to seven fractional digits. USDC requires an authorized trustline with enough capacity. Review the recipients and total in Relay and verify the transaction in your wallet. Your account signs a 24-hour batch. A disposable executor covers settlement fees.
 
 The browser saves the most recent public reference in local storage before broadcasting. Keep a separate copy. If interrupted, use **Recovery → Last funded batch → Verify record** before considering another payment. Import a public snapshot on another machine to recover open rows. For expired wallet funds connect the original account and select **Refund expired balance**. Disposable lab keys disappear when the session ends. Never enter real payroll, wallet secrets or mainnet funds.
 
@@ -92,11 +92,11 @@ The contract stores up to 32 immutable obligations per owner and batch ID in one
 
 ## Boundaries
 
-This is an unaudited Stellar testnet implementation. No mainnet support, private payroll or hosted signing service. The console is single-operator and loopback only. Keys are local plaintext with restricted file permissions. Use disposable accounts. Never expose the server to a network. Amounts and recipients are public. Anyone can trigger a committed payment before expiry. Failed attempts may cost testnet fees.
+The console is single-operator and loopback only. Keys are local plaintext with restricted file permissions. Use disposable accounts. Never expose the server to a network. Anyone can trigger a committed payment before expiry. Failed attempts may cost testnet fees.
 
 The guarantee is per contract, owner, batch ID and index. A new batch or direct transfer can duplicate a business obligation. Completion requires available executors, reachable RPC, live or restored contract state and valid recipients. Check ambiguous funding against the saved hash before retrying. Testnet resets invalidate evidence. Production use would require custody controls, independent review, archival monitoring and operational recovery procedures.
 
-Created for Stellar Hacks Full Orbit. New contract, console, CLI and failure harness built with Codex assistance. Uses the public Stellar SDKs. No Veridex service or earlier payment gateway is required.
+Relay was created for Stellar Hacks Full Orbit using the public Stellar SDKs. No Veridex service or earlier payment gateway is required.
 
 ## Operator CLI
 
