@@ -4,10 +4,12 @@ import { pathToFileURL } from "node:url";
 import { key, fundRows } from "./stellar.mjs";
 
 // A narrow CSV dialect avoids rounding, ambiguous quoting and implicit columns.
-export function parsePayroll(text) {
+export function parsePayroll(text, asset = "XLM") {
+  if (!["XLM", "USDC"].includes(asset)) throw Error("Unsupported asset");
+  const expected = "recipient," + asset.toLowerCase();
   const [header, ...lines] = text.trim().split(/\r?\n/);
-  if (header !== "recipient,xlm" || lines.length < 1 || lines.length > 32)
-    throw Error("Expected recipient,xlm and 1–32 rows");
+  if (header !== expected || lines.length < 1 || lines.length > 32)
+    throw Error("Expected " + expected + " and 1–32 rows");
   const seen = new Set();
   return lines.map((line, i) => {
     const [address, quantity, ...extra] = line.split(",");
@@ -18,7 +20,10 @@ export function parsePayroll(text) {
       !/^\d{1,7}(\.\d{1,7})?$/.test(quantity)
     )
       throw Error(
-        "Invalid or repeated recipient or invalid XLM at row " + (i + 2),
+        "Invalid or repeated recipient or invalid " +
+          asset +
+          " at row " +
+          (i + 2),
       );
     seen.add(address);
     const [whole, fraction = ""] = quantity.split(".");

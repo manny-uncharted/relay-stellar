@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
 import { randomBytes } from "node:crypto";
 export const server = new rpc.Server("https://soroban-testnet.stellar.org", {
-  timeout: 15000,
+  timeout: 35000,
 });
 export const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 export function save(p, data) {
@@ -69,6 +69,7 @@ export async function retryRead(fn, wait = sleep) {
       const temporary =
         [408, 429, 502, 503, 504].includes(status) ||
         [
+          "ECONNABORTED",
           "ETIMEDOUT",
           "ECONNRESET",
           "EAI_AGAIN",
@@ -92,7 +93,9 @@ async function txFor(pub, ops) {
 }
 export async function prepare(k, op) {
   const t = await txFor(k.publicKey(), Array.isArray(op) ? op : [op]);
-  const tx = Array.isArray(op) ? t : await server.prepareTransaction(t);
+  const tx = Array.isArray(op)
+    ? t
+    : await retryRead(() => server.prepareTransaction(t));
   if (BigInt(tx.fee) > 10000000n)
     throw Error("Fee exceeds the one test XLM per transaction limit");
   tx.sign(k);
@@ -160,7 +163,7 @@ export async function init() {
   }
   if (ops.length) await send(await prepare(k, ops));
 }
-export async function deploy() {
+export async function deploy(output = "deployment.json") {
   const k = key("owner");
   const upload = await send(
     await prepare(
@@ -180,7 +183,7 @@ export async function deploy() {
       }),
     ),
   );
-  save(fileURLToPath(new URL("./deployment.json", import.meta.url)), {
+  save(fileURLToPath(new URL(output, import.meta.url)), {
     contract: deployed.value,
     deploy: deployed.hash,
     upload: upload.hash,
@@ -190,7 +193,12 @@ export async function deploy() {
 function call(m, method, ...args) {
   if (!/^[0-9a-f]{64}$/.test(m.id)) throw Error("Invalid batch ID");
   return new Contract(
-    read(new URL("./deployment.json", import.meta.url)).contract,
+    read(
+      new URL(
+        m.asset === "USDC" ? "./usdc.json" : "./deployment.json",
+        import.meta.url,
+      ),
+    ).contract,
   ).call(
     method,
     new Address(m.owner).toScVal(),

@@ -176,7 +176,7 @@ function Ledger({ b }: { b: Batch }) {
                 <Copyable value={r.recipient} />
               </td>
               <td>
-                {amount(r.amount)} <small>XLM</small>
+                {amount(r.amount)} <small>{b.asset ?? "XLM"}</small>
               </td>
               <td>
                 <span className={r.paid ? "tag paid" : "tag"}>
@@ -291,7 +291,11 @@ function save(b: Batch, contract: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+import Lab from "./lab";
 export default function Page() {
+  return process.env.NEXT_PUBLIC_PAGES === "yes" ? <Lab /> : <Operator />;
+}
+function Operator() {
   const [state, set] = useState<State>(),
     [page, go] = useState("batch"),
     [selected, select] = useState(""),
@@ -395,6 +399,14 @@ export default function Page() {
           </button>
         </div>
         <nav>
+          <a
+            href="https://manny-uncharted.github.io/relay-stellar/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <GitFork />
+            Chaos Lab
+          </a>
           {nav.map(([id, label, Icon]) => (
             <a
               key={id}

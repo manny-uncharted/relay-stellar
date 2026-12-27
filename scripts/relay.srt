@@ -1,0 +1,53 @@
+1
+00:00:00,000 --> 00:00:05,000
+Your payroll worker crashes
+right after it sends a payment.
+
+2
+00:00:05,000 --> 00:00:09,500
+Do you retry, and risk paying someone twice?
+
+3
+00:00:10,000 --> 00:00:15,500
+This is Relay. We're running a fresh
+experiment on Stellar testnet.
+
+4
+00:00:16,000 --> 00:00:22,300
+A smart contract holds eighty test lumens,
+with four fixed recipients and amounts.
+
+5
+00:00:23,000 --> 00:00:30,000
+There goes worker A. It submitted the first
+transaction, but it never saw the receipt.
+
+6
+00:00:30,500 --> 00:00:37,800
+Worker B starts with a different signing key. It checks the
+transaction, then reads the batch directly from Stellar.
+
+7
+00:00:38,000 --> 00:00:43,500
+One payment settled. Three are still
+open. Watch the remaining balance.
+
+8
+00:00:44,000 --> 00:00:51,000
+Each transfer and its paid flag commit together.
+If the transfer fails, the row stays open.
+
+9
+00:00:51,500 --> 00:00:59,000
+Four people paid. Zero remaining. And when we simulate
+every payment again, the contract rejects all four.
+
+10
+00:00:59,500 --> 00:01:05,000
+You can check the live ledger yourself, or
+export the evidence for another operator.
+
+11
+00:01:05,000 --> 00:01:13,000
+Try racing two workers, removing a USDC trustline,
+or refunding an expired batch. All in your browser.

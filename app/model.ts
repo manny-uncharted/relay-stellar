@@ -10,6 +10,8 @@ export type Log = {
   results?: (string | { hash: string })[];
 };
 export type Batch = {
+  asset?: "USDC" | "XLM";
+  contract?: string;
   id: string;
   name?: string;
   owner: string;

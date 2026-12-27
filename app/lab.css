@@ -1,0 +1,219 @@
+.lab {
+  min-height: 100vh;
+}
+.lab header,
+.stage {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+.lab header {
+  padding: 0;
+  height: auto;
+  min-height: 76px;
+}
+.lab .brand {
+  padding: 0;
+}
+.lab nav,
+.lab .brand {
+  margin: 0;
+  display: flex;
+  gap: 12px;
+}
+.lab nav button {
+  padding: 0 16px;
+}
+.lab nav button[aria-current] {
+  background: #e2f3e9;
+  color: #064f3e;
+}
+.lab .intro {
+  margin: 32px 0 22px;
+}
+.cases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.cases button {
+  justify-content: flex-start;
+  min-height: 54px;
+  gap: 12px;
+}
+.cases button[aria-pressed="true"] {
+  background: #e9f8ed;
+  border-color: #04624c;
+  color: #004531;
+  box-shadow: 0 0 0 1px #04624c;
+}
+.launch {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.launch p {
+  max-width: 560px;
+}
+.lab .route {
+  padding: 16px 3.5%;
+}
+.lab .signal {
+  min-height: 65px;
+  color: var(--green);
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  gap: 6%;
+  margin-top: 22px;
+}
+.labGrid h2 {
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+.lab .line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding: 11px 0;
+  gap: 8px;
+  font-size: 14px;
+}
+.lab .line a {
+  white-space: nowrap;
+}
+.lab .line b {
+  margin-left: auto;
+}
+.lab .line > span:last-child {
+  color: #006345;
+  min-width: 70px;
+  text-align: right;
+}
+.lab .stream {
+  max-height: 255px;
+  overflow: auto;
+}
+.lab footer {
+  padding: 25px 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 30px;
+  font-size: 14px;
+}
+.lab .panel {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+.lab textarea {
+  font: 14px var(--mono);
+  min-height: 110px;
+  border: 1px solid #8aa59d;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+}
+.lab video {
+  width: 100%;
+  border-radius: 12px;
+  max-height: 75vh;
+  background: #103932;
+}
+@media (max-width: 850px) {
+  .cases {
+    grid-template-columns: 1fr 1fr;
+  }
+  .labGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .lab header nav {
+    width: 100%;
+    order: 3;
+    margin: 0 0 12px;
+    gap: 2px;
+    justify-content: space-between;
+  }
+  .lab nav button {
+    padding: 0 8px;
+  }
+  .cases button {
+    padding: 8px;
+    gap: 6px;
+  }
+  .lab .line {
+    flex-wrap: wrap;
+  }
+  .lab .panel {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab input {
+    width: 100%;
+  }
+  .lab .signal {
+    padding: 12px 0;
+  }
+  .lab header {
+    gap: 0;
+  }
+  .lab .intro {
+    margin: 20px 0;
+  }
+  .lab .line code {
+    font-size: 12px;
+  }
+}
+.lab .review code,
+.lab [role="alert"],
+.lab .line span {
+  overflow-wrap: anywhere;
+}
+.lab .review {
+  flex-wrap: wrap;
+}
+.lab video {
+  aspect-ratio: 5/4;
+}
+.lab .panel .tools {
+  flex-wrap: wrap;
+}
+.lab .panel label {
+  min-width: 0;
+}
+.lab .tools select {
+  min-height: 44px;
+}
+.lab nav button {
+  min-height: 44px;
+}
+.lab .route b,
+.lab .route h2 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  .lab nav {
+    flex-direction: row;
+  }
+  .lab .intro h1 {
+    font-size: 25px;
+  }
+  .lab .cases button {
+    font-size: 14px;
+    white-space: normal;
+    text-align: left;
+  }
+  .lab .review {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab .review code {
+    white-space: normal;
+  }
+  .lab .tools {
+    flex-wrap: wrap;
+  }
+  .lab .line b {
+    overflow-wrap: anywhere;
+  }
+}

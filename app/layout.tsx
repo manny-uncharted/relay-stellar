@@ -4,7 +4,10 @@ import "./globals.css";
 export const metadata = {
   title: "Relay · Payout operations",
   description: "Fund, recover and verify Soroban payouts on Stellar testnet.",
-  robots: { index: false, follow: false },
+  robots:
+    process.env.NEXT_PUBLIC_PAGES === "yes"
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

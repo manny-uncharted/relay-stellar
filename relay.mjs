@@ -17,7 +17,8 @@ Usage: relay COMMAND [FILE] [OPTIONS]
 
   doctor                         Verify network, ledger and deployed WASM
   init                           Create isolated Friendbot test accounts here
-  plan CSV --id HEX --out FILE   Preview and save a payout plan in stroops
+  plan CSV --id HEX --out FILE   Plan test XLM from recipient,xlm CSV
+  plan-usdc CSV --id HEX --out FILE   Plan test USDC from recipient,usdc CSV
   fund PLAN --confirm CHECKSUM   Fund exactly the reviewed rows for 24 hours
   status FILE                    Read live rows and outstanding balance
   execute FILE                   Settle open rows with A
@@ -28,7 +29,7 @@ Usage: relay COMMAND [FILE] [OPTIONS]
   verify SNAPSHOT                Compare the snapshot with live contract state
   refund FILE --confirm HEX      Return expired balance to its original owner
 
-FILE accepts a plan, snapshot, or JSON with owner and id. HEX is a stable
+FILE accepts a plan, snapshot, or JSON with owner and id. Include asset "USDC" for USDC. HEX is a stable
 64-character lowercase hex ID. Use --json for newline-delimited events.
 State lives in .private/ under the working directory. Use a trusted directory.
 Run relay --version to print the package version.`;
@@ -36,6 +37,7 @@ const commands = {
   doctor: [],
   init: [],
   plan: ["id", "out"],
+  "plan-usdc": ["id", "out"],
   fund: ["confirm"],
   status: [],
   execute: [],
@@ -96,10 +98,11 @@ async function main() {
     Object.keys(v).some((k) => k !== "json" && !allowed.includes(k))
   )
     throw Error("Missing or unexpected flag. See relay --help");
-  if (cmd === "plan") {
-    const rows = parsePayroll(limited(path));
+  if (cmd === "plan" || cmd === "plan-usdc") {
+    const asset = cmd === "plan-usdc" ? "USDC" : "XLM";
+    const rows = parsePayroll(limited(path), asset);
     const plan = planFor(
-      { id: v.id, owner: key("owner", false).publicKey() },
+      { asset, id: v.id, owner: key("owner", false).publicKey() },
       rows,
     );
     write(v.out, plan);
@@ -122,8 +125,9 @@ async function main() {
     const plan = checkPlan(m, v.confirm);
     const owner = key("owner", false);
     if (owner.publicKey() !== ref.owner) throw Error("Different local owner");
-    await doctor();
-    const journal = ".private/" + ref.id + ".json";
+    await doctor(undefined, ref.asset);
+    const journal =
+      ".private/" + (ref.asset === "USDC" ? "usdc-" : "") + ref.id + ".json";
     if (existsSync(journal)) {
       const prev = read(journal);
       if (prev.owner !== ref.owner || prev.id !== ref.id)
@@ -157,7 +161,7 @@ async function main() {
   if (cmd === "verify" && !Array.isArray(m.rows))
     throw Error("Expected an exported snapshot");
   if (m.checksum !== undefined) checkPlan(m, m.checksum);
-  await doctor();
+  await doctor(undefined, ref.asset);
   if (cmd === "verify") return run(cmd, m, emit);
   const state = await inspect(ref);
   if (m.rows !== undefined) compareRows(m.rows, state.rows);

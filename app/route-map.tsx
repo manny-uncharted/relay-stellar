@@ -10,7 +10,7 @@ export function RouteMap({ batch: b, job }: { batch: Batch; job: string }) {
       <div className="figures">
         <span>Batch total</span>
         <h2>
-          {amount(total)} <small>XLM</small>
+          {amount(total)} <small>{b.asset ?? "XLM"}</small>
         </h2>
         <div className="stats">
           <div>

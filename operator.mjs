@@ -2,10 +2,14 @@ import { createHash } from "node:crypto";
 import { Networks, StrKey } from "@stellar/stellar-sdk";
 import { read, server } from "./stellar.mjs";
 export const deployment = read(new URL("./deployment.json", import.meta.url));
+export const usdcDeployment = read(new URL("./usdc.json", import.meta.url));
 export const network = "stellar:testnet";
 export const digest = (value) =>
   createHash("sha256").update(value).digest("hex");
 export function validateRef(m) {
+  if (m?.asset !== undefined && !["XLM", "USDC"].includes(m.asset))
+    throw Error("Unsupported asset");
+  const target = m?.asset === "USDC" ? usdcDeployment : deployment;
   if (
     !m ||
     typeof m.owner !== "string" ||
@@ -15,11 +19,17 @@ export function validateRef(m) {
   )
     throw Error("Expected owner G address and 64 lowercase hex batch ID");
   if (
-    (m.contract !== undefined && m.contract !== deployment.contract) ||
+    (m.contract !== undefined && m.contract !== target.contract) ||
     (m.network !== undefined && m.network !== network)
   )
     throw Error("Wrong network or contract");
-  return { network, contract: deployment.contract, owner: m.owner, id: m.id };
+  return {
+    network,
+    contract: target.contract,
+    ...(m.asset === "USDC" ? { asset: "USDC" } : {}),
+    owner: m.owner,
+    id: m.id,
+  };
 }
 export function planFor(ref, rows) {
   const identity = validateRef(ref);
@@ -71,17 +81,17 @@ export function compareRows(expected, actual) {
   )
     throw Error("Batch does not match intended recipients and amounts");
 }
-export async function doctor(client = server) {
+export async function doctor(client = server, asset = "XLM") {
+  const target = asset === "USDC" ? usdcDeployment : deployment;
   const net = await client.getNetwork();
   if (net.passphrase !== Networks.TESTNET) throw Error("Unexpected network");
-  const bytes = await client.getContractWasmByContractId(deployment.contract);
-  if (digest(bytes) !== deployment.wasm)
-    throw Error("Deployment WASM mismatch");
+  const bytes = await client.getContractWasmByContractId(target.contract);
+  if (digest(bytes) !== target.wasm) throw Error("Deployment WASM mismatch");
   const ledger = await client.getLatestLedger();
   return {
     network,
-    contract: deployment.contract,
-    wasm: deployment.wasm,
+    contract: target.contract,
+    wasm: target.wasm,
     ledger: ledger.sequence,
   };
 }

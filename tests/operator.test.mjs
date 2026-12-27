@@ -80,5 +80,32 @@ test("CLI rejects unsupported operations and never overwrites a plan", () => {
   assert.equal(run(...args).status, 1);
   const plan = JSON.parse(readFileSync(join(cwd, "plan.json")));
   assert.equal(JSON.parse(first.stdout).checksum, plan.checksum);
+  const usdArgs = [
+    "plan-usdc",
+    "pay.csv",
+    "--id",
+    ref.id,
+    "--out",
+    "usd.json",
+    "--json",
+  ];
+  assert.equal(run(...usdArgs).status, 1);
+  writeFileSync(
+    join(cwd, "pay.csv"),
+    "recipient,usdc\n" + rows[0].recipient + ",0.0000001",
+  );
+  const usd = JSON.parse(run(...usdArgs).stdout);
+  assert.equal(usd.asset, "USDC");
+  assert.equal(usd.total, "1");
+  assert.notEqual(usd.checksum, plan.checksum);
+  assert.notEqual(usd.contract, plan.contract);
   assert.equal(run("fund", "plan.json", "--confirm", "invalid").status, 1);
+});
+test("USDC verification binds the asset and contract together", () => {
+  const usd = validateRef({ ...ref, asset: "USDC" });
+  const xlm = validateRef(ref);
+  assert.notEqual(usd.contract, xlm.contract);
+  assert.throws(() => validateRef({ ...usd, asset: "XLM" }));
+  assert.throws(() => validateRef({ ...xlm, asset: "USDC" }));
+  assert.throws(() => validateRef({ ...ref, asset: "USD" }));
 });

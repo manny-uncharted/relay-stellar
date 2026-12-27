@@ -21,3 +21,9 @@ Relay is an unaudited testnet reference implementation. Only use disposable test
 ## Production release gates
 
 Before any mainnet design, commission independent contract and integration review, isolate signing in managed custody with explicit spending policy, implement authenticated multi-user access, enforce business-level duplicate prevention, model fee and reserve limits, drill ledger archival and restoration, test RPC failover, monitor settlement latency and outstanding liabilities, and establish legal and privacy controls. The pinned native token address is testnet-specific. Swapping the endpoint alone will not port this contract.
+
+## Public lab
+
+The static site has no hosted secrets or remote signing endpoint. Its JavaScript, origin, browser extensions, testnet RPC, Horizon, Friendbot and wallet provider are trust dependencies. Generated keys pass between the page and its workers in memory. A Web Worker is a lifecycle boundary, not an isolation boundary against a compromised site. The browser rate limit only paces requests per tab. Local storage holds the most recent public reference, including the funding transaction hash. Public snapshots must be verified before use. Exporting a log does not prove when its events occurred.
+
+Use test assets only. The separate XLM and USDC deployments pin different token contracts and check their WASM hashes against deployment.json and usdc.json. The USDC flow depends on issuer controls, continued authorization, recipient headroom and testnet liquidity. Keep both asset and batch identity when switching operators. If the extension disconnects, verify funding by public reference before considering a new batch. Refunds require the original signer. Lost disposable keys cannot authorize refunds.

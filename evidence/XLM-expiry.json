@@ -1,0 +1,78 @@
+{
+  "owner": "GDODAXHESZODER4ZWS4BKQ7TTOMZNC27NDU5VCVMVG4C5MHOSVU5MDMB",
+  "id": "6f17de653942473e928861c60ef09d286f17de653942473e928861c60ef09d28",
+  "asset": "XLM",
+  "contract": "CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3",
+  "funding": "f7a733aee8ff962926d69cefd35eb42375f330d44cf67e110ca0a9ef0495163e",
+  "network": "stellar:testnet",
+  "rows": [
+    {
+      "recipient": "GDUIOCRRUD76DPL7REJUFPREAVDLKYOA3LB4KATBVDA4HMQZNNUAK5H6",
+      "amount": "100000000",
+      "paid": false
+    },
+    {
+      "recipient": "GAUO4GFXY6RRCRFG5NJK4O7GFKEZ6PEDQGAEESL767MJIPKZH5JP24HM",
+      "amount": "150000000",
+      "paid": false
+    },
+    {
+      "recipient": "GDPEJA6BAFAL6DOLJP7HVONTRO2XD45YOEL4LV32TILL7CV7KZQI4VDX",
+      "amount": "250000000",
+      "paid": false
+    },
+    {
+      "recipient": "GDIBWIOEHW2J4IPZ4EBRRCB3CRSYO57EMOTLUYQKUL7VENV4ADIK36R7",
+      "amount": "300000000",
+      "paid": false
+    }
+  ],
+  "remaining": "0",
+  "refunded": "800000000",
+  "deadline": 1798383322,
+  "checked": 1798383336943,
+  "events": [
+    {
+      "message": "Disposable testnet treasury ready",
+      "time": 1798383291892
+    },
+    {
+      "message": "Provision accounts · signed",
+      "time": 1798383292147,
+      "hash": "79ca2988b3181f44eb27e0787bde289c248b2621f6b59d31c939e241607d9e08"
+    },
+    {
+      "message": "Provision accounts · success",
+      "time": 1798383296376,
+      "hash": "79ca2988b3181f44eb27e0787bde289c248b2621f6b59d31c939e241607d9e08"
+    },
+    {
+      "message": "Balances and destinations checked",
+      "time": 1798383297300
+    },
+    {
+      "message": "Fund batch · signed",
+      "time": 1798383297839,
+      "hash": "f7a733aee8ff962926d69cefd35eb42375f330d44cf67e110ca0a9ef0495163e"
+    },
+    {
+      "message": "Fund batch · success",
+      "time": 1798383302206,
+      "hash": "f7a733aee8ff962926d69cefd35eb42375f330d44cf67e110ca0a9ef0495163e"
+    },
+    {
+      "message": "Waiting for ledger expiry",
+      "time": 1798383302696
+    },
+    {
+      "message": "Refund expired balance · signed",
+      "time": 1798383332223,
+      "hash": "f9dc0927b598047a8505c0fbde93f8333592a77e9fd3c59ffe2f54c38ed1da78"
+    },
+    {
+      "message": "Refund expired balance · success",
+      "time": 1798383336461,
+      "hash": "f9dc0927b598047a8505c0fbde93f8333592a77e9fd3c59ffe2f54c38ed1da78"
+    }
+  ]
+}

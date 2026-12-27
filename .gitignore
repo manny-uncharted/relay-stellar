@@ -9,3 +9,6 @@ test_snapshots/
 .next/
 *.tsbuildinfo
 next-env.d.ts
+out/
+public/relay-worker.js*
+.next-site/

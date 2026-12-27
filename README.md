@@ -1,10 +1,32 @@
 # Relay • Recoverable payouts on Stellar
 
-Kill the payout process just after it submits a payment. Start another process with a different signer. It reads the funded obligations directly from Soroban and pays only the rows still open.
+[**Run Relay in your browser**](https://manny-uncharted.github.io/relay-stellar/) · [Watch the 75-second video](https://manny-uncharted.github.io/relay-stellar/#demo) · [Download MP4](https://manny-uncharted.github.io/relay-stellar/relay.mp4) · [Operator research](MARKET.md)
 
-Built for teams operating contractor payroll and marketplace distributions. A timeout after submission leaves the operator uncertain whether retrying would pay someone twice. Relay makes each row settle at most once across independent executors, including when both submit concurrently. Anyone can cover execution fees. Only the funding owner chooses destinations and amounts.
+**What happens if the payroll server dies between submitting a transfer and receiving its receipt?** Relay lets an independent executor read a prefunded payout list on Stellar and finish just the open rows. The executor needs its own fee account and the public batch reference. It never needs the original payroll key or payment database.
 
-![Relay after completing the live batch](evidence/console.png)
+### Try it in two minutes
+
+Open the public lab and choose **Worker crash → Run experiment**. No wallet or account needed. The initial record is a labelled historical example. A fresh run creates a disposable treasury, two fee accounts and four recipients. Worker A submits the first transfer and terminates before checking the receipt. B checks that transaction, reads the contract, and finishes the batch. Look for 4/4 paid, zero remaining and four rejected replay simulations. Click **Verify live** and download **JSON**. The [caption transcript](scripts/relay.srt) accompanies the video.
+
+| Break the workflow | What to check | Published record |
+|---|---|---|
+| Interrupt the first worker | B reconciles the submitted hash before continuing | [XLM crash](evidence/XLM-crash.json) |
+| Race two different signers | One payment succeeds for row zero | [XLM race](evidence/XLM-race.json) |
+| Remove the first recipient’s USDC trustline after funding | Simulation rejects the transfer. The row stays open until trust returns | [USDC recovery](evidence/USDC-trust.json) |
+| Let 25 seconds elapse | Only the owner can reclaim the outstanding 80 XLM | [XLM refund](evidence/XLM-expiry.json) |
+
+The public Next.js export runs Stellar SDK calls in Web Workers. The local Next.js console uses separate OS processes and supports SIGKILL. Both use the same XLM contract. Each deployment fixes its asset at compile time.
+
+- **Test XLM** — [CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3](deployment.json)
+- **Test USDC** — [CALYVZJOP24GC47CP3WWNSYEACN4ZOFEF7ILZTPCYGVH4DNHORTPEWSU](usdc.json) · [funding transaction](https://stellar.expert/explorer/testnet/tx/dff2d92c26b1ed8f10728e5630af288410536ed0f2e5e9856a8fa6224deba30e)
+
+The [test USDC issuer](https://developers.stellar.org/docs/build/agentic-payments/x402) is `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`. The lab checks its derived asset contract. Disposable USDC experiments acquire 0.1 test USDC via a strict-receive path with a maximum spend of 10 test XLM. No route or an unavailable faucet can prevent a fresh experiment. **Verify live** works without either. Testnet resets or archived contracts can interrupt verification.
+
+### Bring your own testnet wallet
+
+The optional Wallet tab uses a [desktop Varial adapter](vendor/varial.js) adapted from Stellar Wallets Kit 2.8.0 under its [MIT license](vendor/LICENSE), via the Freighter API. Connect a funded disposable testnet wallet, select the asset and paste a CSV headed `recipient,amount` with 1–32 unique existing G addresses. Use decimal amounts with up to seven fractional digits. USDC requires an authorized trustline with enough capacity. Review the recipients and total in Relay and verify the transaction in your wallet. Your account signs a 24-hour batch. A disposable executor covers settlement fees. Physical extension approval has not been tested.
+
+The browser saves the most recent public reference in local storage before broadcasting. Keep a separate copy. If interrupted, use **Recovery → Last funded batch → Verify record** before considering another payment. Import a public snapshot on another machine to recover open rows. For expired wallet funds connect the original account and select **Refund expired balance**. Disposable lab keys disappear when the session ends. Never enter real payroll, wallet secrets or mainnet funds.
 
 ## How to run
 
@@ -25,6 +47,8 @@ Open http://127.0.0.1:4177 and wait for testnet account creation. Friendbot and 
 4. Click **Recover with B**. Each new process queries contract state without a local progress database.
 5. Test replay after completion. Each settled row must return contract error 1 in simulation. Export the report and open **Verify evidence** to compare it with Stellar. **Batch history** retains local snapshots across restarts.
 
+For the static public frontend, run `npm run site` and serve the contents of `.next-site/` under `/relay-stellar/` on HTTPS or localhost. The deployed gh-pages branch contains that export and a .nojekyll marker. No server or environment secrets are used. With Chromium installed, `node tests/lab.mjs` tests the public site. Set LAB_URL for a different deployment, CHROMIUM_PATH for an existing browser, or append --live to exercise a fresh payout. The local console creates XLM batches. The CLI supports both deployments. Keep the asset field intact for USDC.
+
 ## Next.js operator workspace
 
 The App Router frontend uses React, TypeScript, bundled IBM Plex fonts and an SVG settlement map driven by the contract bitmap. The Node server manages the Next request handler and real child processes. Keep it on loopback. It needs a writable persistent working directory. A static export or serverless function cannot supervise these workers. No external database or hosted signing service is required.
@@ -37,6 +61,7 @@ To test with the server running, install Chromium with `npx playwright install c
 
 ```sh
 npm run verify -- evidence/run.json
+npm run verify -- evidence/USDC-trust.json
 ```
 
 The verifier reads the deployed contract through Stellar RPC and compares the current rows, amounts in stroops, payment flags, deadline and accounting to the supplied snapshot. It does not authenticate local worker logs or historical transaction hashes. Use the explorer to cross-check those separately.
@@ -46,7 +71,7 @@ The verifier reads the deployed contract through Stellar RPC and compares the cu
 - [Race winner](https://stellar.expert/explorer/testnet/tx/dd601dfa50954332f40dfb46f6185d3dab4063b060a2d0693d93090cbcfcc5b4) and [failed competitor](https://stellar.expert/explorer/testnet/tx/84d31c7ef08b061f28d2075c58879b1b72b05ea1aadae577264c8a75bd8626db)
 - [Full run](evidence/run.json) includes the final two settlements and four duplicate simulation results.
 
-For recovery on another computer, copy only a JSON file containing the public owner and id fields. Run `node cli.mjs bootstrap batch.json` from a fresh clone after npm ci. This provisions an independent testnet signer and resumes outstanding payments. The original owner key is needed only for funding and expired refunds.
+For recovery on another computer, copy only a JSON file containing the public owner, id and asset fields. Run `node cli.mjs bootstrap batch.json` from a fresh clone after npm ci. This provisions an independent testnet signer and resumes outstanding payments. The original owner key is needed only for funding and expired refunds.
 
 ## Contract and tests
 
@@ -56,18 +81,20 @@ Rust 1.100.1, wasm32v1-none target, Stellar CLI 30.0.1, Soroban SDK 30.0.0. The 
 rustup target add wasm32v1-none
 stellar contract build
 cargo test --locked
+cargo test --locked --features usdc
+stellar contract build --features usdc
 npm test
 ```
 
-Run `node tests/live.mjs` in a separate fresh checkout for a new testnet crash, race, recovery and replay run. It replaces the local active batch pointer and saves .private/run.json. To deploy a separate testnet instance after building in a disposable checkout, run `node --input-type=module -e "import {init,deploy} from './stellar.mjs'; await init(); await deploy()"`. This replaces deployment.json.
+Run `node tests/live.mjs` in a separate fresh checkout for a new testnet crash, race, recovery and replay run. It replaces the local active batch pointer and saves .private/run.json. To deploy a separate testnet instance after building the default XLM target in a disposable checkout, run `node --input-type=module -e "import {init,deploy} from './stellar.mjs'; await init(); await deploy()"`. This replaces deployment.json.
 
-The contract stores up to 32 immutable obligations per owner and batch ID in one persistent record. Each index maps to one bit. Settlement updates the bit and balance and invokes the native asset contract atomically. Transfer failure rolls the update back. The owner can reclaim outstanding funds after expiry. The demo uses 24 hours. The contract caps deadlines at seven days.
+The contract stores up to 32 immutable obligations per owner and batch ID in one persistent record. Each index maps to one bit. Settlement updates the bit and balance and invokes the pinned asset contract atomically. Transfer failure rolls the update back. The owner can reclaim outstanding funds after expiry. The demo uses 24 hours. The contract caps deadlines at seven days.
 
 ## Boundaries
 
-This is an unaudited Stellar testnet implementation. No mainnet support, USDC, private payroll, AI model, or hosted signing service. The console is single-operator and loopback only. Keys are local plaintext with restricted file permissions. Use disposable accounts. Never expose the server to a network. Amounts and recipients are public. Anyone can trigger a committed payment before expiry. Failed attempts may cost testnet fees.
+This is an unaudited Stellar testnet implementation. No mainnet support, private payroll or hosted signing service. The console is single-operator and loopback only. Keys are local plaintext with restricted file permissions. Use disposable accounts. Never expose the server to a network. Amounts and recipients are public. Anyone can trigger a committed payment before expiry. Failed attempts may cost testnet fees.
 
-The guarantee is per owner, batch ID and index. A new batch or direct transfer can duplicate a business obligation. Completion requires available executors, reachable RPC, live or restored contract state and valid recipients. Check ambiguous funding against the saved hash before retrying. Testnet resets invalidate evidence. Production use would require custody controls, independent review, archival monitoring and operational recovery procedures.
+The guarantee is per contract, owner, batch ID and index. A new batch or direct transfer can duplicate a business obligation. Completion requires available executors, reachable RPC, live or restored contract state and valid recipients. Check ambiguous funding against the saved hash before retrying. Testnet resets invalidate evidence. Production use would require custody controls, independent review, archival monitoring and operational recovery procedures.
 
 Created for Stellar Hacks Full Orbit. New contract, console, CLI and failure harness built with Codex assistance. Uses the public Stellar SDKs. No Veridex service or earlier payment gateway is required.
 
@@ -98,6 +125,8 @@ relay recover .private/plan.json
 relay export .private/plan.json --out .private/settled.json
 relay verify .private/settled.json --json
 ```
+
+For USDC, use `relay plan-usdc` with the header `recipient,usdc` and a testnet treasury already provisioned with that asset. The CLI does not acquire USDC or set up trustlines. Check recipient trustlines before signing. The public lab can provision its own disposable USDC accounts.
 
 The checksum binds testnet, contract, treasury, ID, order, recipients and amounts. The deadline is set at funding time to 24 hours. The funding transaction hash is saved before broadcast. A second fund command checks an existing journal against Stellar and stops on uncertainty. Reusing an existing ID with changed rows is an error. Plans and exports refuse to overwrite files.
 

@@ -1,0 +1,150 @@
+{
+  "owner": "GDGXD27E3K4PHZP4YWEI5KMFRHSWLNZRC5TK5ZKRZLZ2PVCIQRCDIW7G",
+  "id": "bcd472030ef042d8a039640e05828d12bcd472030ef042d8a039640e05828d12",
+  "asset": "USDC",
+  "contract": "CALYVZJOP24GC47CP3WWNSYEACN4ZOFEF7ILZTPCYGVH4DNHORTPEWSU",
+  "funding": "dff2d92c26b1ed8f10728e5630af288410536ed0f2e5e9856a8fa6224deba30e",
+  "network": "stellar:testnet",
+  "rows": [
+    {
+      "recipient": "GCFL4AVVQBOI66ACDVDJEEGYWA4I636WFCIOKSIWAXQBY73WWQWNFGZV",
+      "amount": "100000",
+      "paid": true
+    },
+    {
+      "recipient": "GCXKUYEV5ECQ6UFY4NDPBB23PJEJMSMGF5KIYOOJR4JS7USQRJEE6Q4J",
+      "amount": "150000",
+      "paid": true
+    },
+    {
+      "recipient": "GBS4W7PBDPN4T73XF6TJ4XE7U5LQ4ZBE2VPQKQTV37WX2XWUWQ4D6A4W",
+      "amount": "250000",
+      "paid": true
+    },
+    {
+      "recipient": "GBQTX37L6P37LICPDDGF3JS4YOMARA5YVUEDEPFCBW745XWWQ6TITK7G",
+      "amount": "300000",
+      "paid": true
+    }
+  ],
+  "remaining": "0",
+  "refunded": "0",
+  "deadline": 1798469612,
+  "checked": 1798383265156,
+  "events": [
+    {
+      "message": "Disposable testnet treasury ready",
+      "time": 1798383203115
+    },
+    {
+      "message": "Provision accounts · signed",
+      "time": 1798383203351,
+      "hash": "317e98fe31e3fa15210a68bfedfefde1921797890985ebcc1167240ca0728716"
+    },
+    {
+      "message": "Provision accounts · success",
+      "time": 1798383206288,
+      "hash": "317e98fe31e3fa15210a68bfedfefde1921797890985ebcc1167240ca0728716"
+    },
+    {
+      "message": "Acquire 0.1 test USDC · signed",
+      "time": 1798383207485,
+      "hash": "14d732ac92d76154ebc8f65ecb62e5778fe664dd0e2c0dd1ac950ec1d525b3f5"
+    },
+    {
+      "message": "Acquire 0.1 test USDC · success",
+      "time": 1798383212269,
+      "hash": "14d732ac92d76154ebc8f65ecb62e5778fe664dd0e2c0dd1ac950ec1d525b3f5"
+    },
+    {
+      "message": "Balances and destinations checked",
+      "time": 1798383212736
+    },
+    {
+      "message": "Fund batch · signed",
+      "time": 1798383216382,
+      "hash": "dff2d92c26b1ed8f10728e5630af288410536ed0f2e5e9856a8fa6224deba30e"
+    },
+    {
+      "message": "Fund batch · success",
+      "time": 1798383222890,
+      "hash": "dff2d92c26b1ed8f10728e5630af288410536ed0f2e5e9856a8fa6224deba30e"
+    },
+    {
+      "message": "Trustline removed · signed",
+      "time": 1798383231570,
+      "hash": "9d8c8cbf8ac32b8cf026de4c8efe93ee310d843b0b8b46015a930c2928cef156"
+    },
+    {
+      "message": "Trustline removed · success",
+      "time": 1798383236816,
+      "hash": "9d8c8cbf8ac32b8cf026de4c8efe93ee310d843b0b8b46015a930c2928cef156"
+    },
+    {
+      "message": "Transfer simulation rejected · row still open",
+      "time": 1798383237947
+    },
+    {
+      "message": "Trustline restored · signed",
+      "time": 1798383238306,
+      "hash": "b73904948092a35d21358c1b0686e96d11dc95a5990457dcc2b202c15dd20098"
+    },
+    {
+      "message": "Trustline restored · success",
+      "time": 1798383241638,
+      "hash": "b73904948092a35d21358c1b0686e96d11dc95a5990457dcc2b202c15dd20098"
+    },
+    {
+      "message": "Worker B found 4 open rows",
+      "time": 1798383242655
+    },
+    {
+      "message": "Payment 1 · signed",
+      "time": 1798383243718,
+      "hash": "1014ff89726ffa29f2c5cfd86861b7bd9a9a1628ed0f90a56132210bfc2982e7"
+    },
+    {
+      "message": "Payment 1 · success",
+      "time": 1798383246743,
+      "hash": "1014ff89726ffa29f2c5cfd86861b7bd9a9a1628ed0f90a56132210bfc2982e7"
+    },
+    {
+      "message": "Payment 2 · signed",
+      "time": 1798383248015,
+      "hash": "8836136ad9af8b64c14189930ab9090bb4f3b067f32c33fe760d032df141b401"
+    },
+    {
+      "message": "Payment 2 · success",
+      "time": 1798383252199,
+      "hash": "8836136ad9af8b64c14189930ab9090bb4f3b067f32c33fe760d032df141b401"
+    },
+    {
+      "message": "Payment 3 · signed",
+      "time": 1798383253518,
+      "hash": "9bec593f61be76bb5be6ac72641be4ace253c9efbef222b8a64318575922a0dc"
+    },
+    {
+      "message": "Payment 3 · success",
+      "time": 1798383256541,
+      "hash": "9bec593f61be76bb5be6ac72641be4ace253c9efbef222b8a64318575922a0dc"
+    },
+    {
+      "message": "Payment 4 · signed",
+      "time": 1798383257952,
+      "hash": "2e22b726f993e863b931415d4c4801ec1734776f8e87c86fded1118de9980874"
+    },
+    {
+      "message": "Payment 4 · success",
+      "time": 1798383262175,
+      "hash": "2e22b726f993e863b931415d4c4801ec1734776f8e87c86fded1118de9980874"
+    },
+    {
+      "message": "4 duplicate simulations rejected",
+      "time": 1798383264625
+    },
+    {
+      "message": "All rows paid · balance reconciled",
+      "time": 1798383265157
+    }
+  ]
+}

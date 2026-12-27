@@ -1,0 +1,130 @@
+{
+  "owner": "GC56PSDXVPPIGCCOG75IY6UGP5IAKBS73ZKA6LRLZL5IXYM3GK6D42FI",
+  "id": "1eb0322475e84fd4bf38187abe6d9a841eb0322475e84fd4bf38187abe6d9a84",
+  "asset": "XLM",
+  "contract": "CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3",
+  "funding": "6308d4fa3326398b21a325a406a40677c96c008ae526aec5f4ee509ea49ccca1",
+  "network": "stellar:testnet",
+  "rows": [
+    {
+      "recipient": "GDY2KXPBO3OVLPL7QEQWWT7F7R2M4OEP3Z6OHUG2XJGPV7WCXBZ5YNDV",
+      "amount": "100000000",
+      "paid": true
+    },
+    {
+      "recipient": "GA4ZBBADXO3PPD3QTJ5ABFHVDAEGYLDX67MJJBAZQBDM435PJHCHN4XC",
+      "amount": "150000000",
+      "paid": true
+    },
+    {
+      "recipient": "GCZQDM4RR2M4P4CW2UVWAFI7GAVH3PHC2LSPRZ2VI7ZXJOLGICZ3OBBY",
+      "amount": "250000000",
+      "paid": true
+    },
+    {
+      "recipient": "GARPOU7SUTMOYVQSQZVUWUJ5BFJOI4ULLRHIXR4VGMZPY5YBMZ7FRM6P",
+      "amount": "300000000",
+      "paid": true
+    }
+  ],
+  "remaining": "0",
+  "refunded": "0",
+  "deadline": 1798469607,
+  "checked": 1798383250153,
+  "events": [
+    {
+      "message": "Disposable testnet treasury ready",
+      "time": 1798383202544
+    },
+    {
+      "message": "Provision accounts · signed",
+      "time": 1798383202770,
+      "hash": "548b114c366e50ffc39d774b4ae3585bc85fc3e7fb48df4f97e0f2d24026841d"
+    },
+    {
+      "message": "Provision accounts · success",
+      "time": 1798383207060,
+      "hash": "548b114c366e50ffc39d774b4ae3585bc85fc3e7fb48df4f97e0f2d24026841d"
+    },
+    {
+      "message": "Balances and destinations checked",
+      "time": 1798383207754
+    },
+    {
+      "message": "Fund batch · signed",
+      "time": 1798383208258,
+      "hash": "6308d4fa3326398b21a325a406a40677c96c008ae526aec5f4ee509ea49ccca1"
+    },
+    {
+      "message": "Fund batch · success",
+      "time": 1798383211220,
+      "hash": "6308d4fa3326398b21a325a406a40677c96c008ae526aec5f4ee509ea49ccca1"
+    },
+    {
+      "message": "Worker A · signed",
+      "time": 1798383214182,
+      "hash": "94932b1c8ce2f03a2ef1f92a985c6e08d182a87adcf81caafade76d11e97b7ad"
+    },
+    {
+      "message": "Worker B · signed",
+      "time": 1798383214182,
+      "hash": "0afbc453772fd79e3e5da33b8127856616e62c0673629cc2a57d2f1627db9b6e"
+    },
+    {
+      "message": "Worker A · success",
+      "time": 1798383217992,
+      "hash": "94932b1c8ce2f03a2ef1f92a985c6e08d182a87adcf81caafade76d11e97b7ad"
+    },
+    {
+      "message": "Worker B · failed",
+      "time": 1798383217992,
+      "hash": "0afbc453772fd79e3e5da33b8127856616e62c0673629cc2a57d2f1627db9b6e"
+    },
+    {
+      "message": "Two attempts · one confirmed payment",
+      "time": 1798383218777
+    },
+    {
+      "message": "Worker B found 3 open rows",
+      "time": 1798383220013
+    },
+    {
+      "message": "Payment 2 · signed",
+      "time": 1798383220688,
+      "hash": "98a197268f32134093d98201bc1d6b28c0d9cf4878da7b2c07e99177e00a036e"
+    },
+    {
+      "message": "Payment 2 · success",
+      "time": 1798383231088,
+      "hash": "98a197268f32134093d98201bc1d6b28c0d9cf4878da7b2c07e99177e00a036e"
+    },
+    {
+      "message": "Payment 3 · signed",
+      "time": 1798383235736,
+      "hash": "65a519779a0af03333fbb68bb654da6d898fa2c9ac6f66d3dca4b49fddec1205"
+    },
+    {
+      "message": "Payment 3 · success",
+      "time": 1798383241639,
+      "hash": "65a519779a0af03333fbb68bb654da6d898fa2c9ac6f66d3dca4b49fddec1205"
+    },
+    {
+      "message": "Payment 4 · signed",
+      "time": 1798383243717,
+      "hash": "e9204946ded93fc4c3fd52c836889981370896f15114c4f9594704d6c90127a7"
+    },
+    {
+      "message": "Payment 4 · success",
+      "time": 1798383246778,
+      "hash": "e9204946ded93fc4c3fd52c836889981370896f15114c4f9594704d6c90127a7"
+    },
+    {
+      "message": "4 duplicate simulations rejected",
+      "time": 1798383249677
+    },
+    {
+      "message": "All rows paid · balance reconciled",
+      "time": 1798383250153
+    }
+  ]
+}

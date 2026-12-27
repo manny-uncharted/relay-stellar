@@ -47,6 +47,9 @@ fn asset(env: &Env) -> token::Client<'_> {
         env,
         &Address::from_str(
             env,
+            #[cfg(feature = "usdc")]
+            "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            #[cfg(not(feature = "usdc"))]
             "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
         ),
     )

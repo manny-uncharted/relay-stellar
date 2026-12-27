@@ -92,3 +92,45 @@ fn independent_owners_and_high_bit() {
         .try_fund(&b, &BytesN::from_array(&e, &[4; 32]), &rows, &50)
         .is_err());
 }
+
+#[test]
+fn conserves_value_across_reordered_and_repeated_attempts() {
+    for seed in 1_u32..=16 {
+        let e = Env::default();
+        e.mock_all_auths();
+        e.register_at(&asset(&e).address, Stub, ());
+        let c = RelayClient::new(&e, &e.register(Relay, ()));
+        let owner = Address::generate(&e);
+        let id = BytesN::from_array(&e, &[seed as u8; 32]);
+        let mut rows = Vec::new(&e);
+        for amount in (1..=8).map(|i| i * 2) {
+            rows.push_back(Row {
+                amount,
+                recipient: Address::generate(&e),
+            });
+        }
+        c.fund(&owner, &id, &rows, &100);
+        let mut paid = 0_u32;
+        let mut disbursed = 0_i128;
+        let mut state = seed;
+        for _ in 0..12 {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            let i = state >> 29;
+            let bit = 1 << i;
+            let first = paid & bit == 0;
+            assert_eq!(c.try_settle(&owner, &id, &i).is_ok(), first);
+            if first {
+                disbursed += (i as i128 + 1) * 2;
+                paid |= bit;
+            }
+            let b = c.get(&owner, &id);
+            assert_eq!((b.paid, b.remaining + disbursed), (paid, 72));
+        }
+        e.ledger().set_timestamp(100);
+        if disbursed < 72 {
+            c.refund(&owner, &id);
+        }
+        let b = c.get(&owner, &id);
+        assert_eq!((b.remaining, b.refunded + disbursed), (0, 72));
+    }
+}
