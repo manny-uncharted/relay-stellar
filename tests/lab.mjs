@@ -1,8 +1,10 @@
+import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const url =
   process.env.LAB_URL || "https://manny-uncharted.github.io/relay-stellar/";
+mkdirSync(".private", { recursive: true, mode: 0o700 });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });

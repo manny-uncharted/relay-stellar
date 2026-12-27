@@ -1,5 +1,7 @@
+import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+mkdirSync(".private", { recursive: true, mode: 0o700 });
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const p = await b.newPage({ viewport: { width: 1440, height: 970 } });
 const errors = [];

@@ -1,4 +1,6 @@
+import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+mkdirSync(".private", { recursive: true, mode: 0o700 });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
