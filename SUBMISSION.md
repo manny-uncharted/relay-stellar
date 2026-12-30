@@ -12,9 +12,17 @@ Choose Worker crash → Run experiment. Watch a fresh 80 test XLM batch recover 
 
 Race two signers, remove and restore a test USDC trustline, or let a batch expire and refund the balance. Download the JSON and pass it to another operator. The local Next.js console uses real OS processes. The CLI supports CSV planning, checksummed funding, recovery and verification.
 
+## What ran on testnet
+
+We killed worker A immediately after submission. Recovery took 23.194 seconds for 4 recipients, 52.830 seconds for 8 and 190.105 seconds for 32. The 32-recipient batch cost 0.1065523 XLM in funding and settlement fees. All 44 duplicate simulations were rejected. One run per size. [Benchmarks and receipts](https://github.com/manny-uncharted/relay-stellar/blob/main/BENCHMARKS.md)
+
+For [Stellar Disbursement Platform](https://github.com/manny-uncharted/relay-stellar/blob/main/SDP.md) operators, the CLI reads canceled instructions with no submission history and matches payment IDs to settled rows. We ran the upstream 7.2.0 payment handler with synthetic records and test authentication. Worker B paid 3.75 test XLM across two recipients. After a network error we resumed reconciliation without paying again. The adapter leaves SDP unchanged.
+
+A disposable Varial 5.55.0 wallet also signed a [1 test XLM batch](https://github.com/manny-uncharted/relay-stellar/blob/main/evidence/varial.json) through the local browser build.
+
 - XLM contract — CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3
 - USDC contract — CALYVZJOP24GC47CP3WWNSYEACN4ZOFEF7ILZTPCYGVH4DNHORTPEWSU
-- [Five public testnet records](https://github.com/manny-uncharted/relay-stellar/tree/main/evidence)
+- [Public testnet records](https://github.com/manny-uncharted/relay-stellar/tree/main/evidence)
 
 With Node 24+, run `npm ci` then `npm run demo`. Check the USDC record with `npm run verify -- evidence/USDC-trust.json`.
 

@@ -73,8 +73,15 @@ export async function retryRead(fn, wait = sleep) {
           "ETIMEDOUT",
           "ECONNRESET",
           "EAI_AGAIN",
+          "ENETUNREACH",
+          "ENETDOWN",
+          "EHOSTUNREACH",
+          "UND_ERR_SOCKET",
+          "UND_ERR_HEADERS_TIMEOUT",
+          "UND_ERR_BODY_TIMEOUT",
           "UND_ERR_CONNECT_TIMEOUT",
-        ].includes(e.code ?? e.cause?.code);
+        ].some((code) => code === e.code || code === e.cause?.code) ||
+        (e instanceof TypeError && e.message === "fetch failed");
       if (!temporary || attempt >= 2) throw e;
       await wait(250 * 2 ** attempt + Math.floor(Math.random() * 200));
     }
@@ -132,7 +139,7 @@ export async function init() {
   const k = key("owner"),
     pub = k.publicKey();
   try {
-    await server.getAccount(pub);
+    await retryRead(() => server.getAccount(pub));
   } catch (e) {
     if (
       !e.message.includes("not found") &&
@@ -154,7 +161,7 @@ export async function init() {
   for (const name of names) {
     const destination = key(name).publicKey();
     try {
-      await server.getAccount(destination);
+      await retryRead(() => server.getAccount(destination));
     } catch (e) {
       if (!e.message.includes("not found") && !e.message.includes("not exist"))
         throw e;

@@ -1,0 +1,21 @@
+{
+  "network": "stellar:testnet",
+  "contract": "CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3",
+  "owner": "GAXJPW3AMWKDGVMTEL564NZ2P7XNYSYNT536NARLAA626FCEEJ3GCCV7",
+  "id": "e47c390d9e8ae95d6d881613c5080b19edbf175bb9f6cb56cdef2e859d2a43a6",
+  "rows": [
+    {
+      "recipient": "GC5ZG6NNV2JEE4ADFTLZOER2N56FL63EDZ26HLMSYJIKR6IDB3NQPKKH",
+      "amount": "12500000",
+      "paid": true
+    },
+    {
+      "recipient": "GBDVFAR2IRECVEIAW7RSA4ZRXQLLABZMEPILO45ON5JLZBLY2ZU6HPHN",
+      "amount": "25000000",
+      "paid": true
+    }
+  ],
+  "remaining": "0",
+  "refunded": "0",
+  "deadline": 1798739502
+}

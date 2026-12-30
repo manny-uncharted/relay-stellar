@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { Networks, StrKey } from "@stellar/stellar-sdk";
-import { read, server } from "./stellar.mjs";
+import { read, server, retryRead } from "./stellar.mjs";
 export const deployment = read(new URL("./deployment.json", import.meta.url));
 export const usdcDeployment = read(new URL("./usdc.json", import.meta.url));
 export const network = "stellar:testnet";
@@ -51,6 +51,7 @@ export function planFor(ref, rows) {
   const plan = {
     version: 1,
     ...identity,
+    ...(ref.sdp !== undefined ? { sdp: ref.sdp } : {}),
     rows: payments,
     total: payments.reduce((a, r) => a + BigInt(r.amount), 0n).toString(),
   };
@@ -83,11 +84,13 @@ export function compareRows(expected, actual) {
 }
 export async function doctor(client = server, asset = "XLM") {
   const target = asset === "USDC" ? usdcDeployment : deployment;
-  const net = await client.getNetwork();
+  const net = await retryRead(() => client.getNetwork());
   if (net.passphrase !== Networks.TESTNET) throw Error("Unexpected network");
-  const bytes = await client.getContractWasmByContractId(target.contract);
+  const bytes = await retryRead(() =>
+    client.getContractWasmByContractId(target.contract),
+  );
   if (digest(bytes) !== target.wasm) throw Error("Deployment WASM mismatch");
-  const ledger = await client.getLatestLedger();
+  const ledger = await retryRead(() => client.getLatestLedger());
   return {
     network,
     contract: target.contract,

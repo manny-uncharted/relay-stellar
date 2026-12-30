@@ -1,0 +1,57 @@
+{
+  "owner": "GBVS5MAPTLYPIT7JB2TXH33K326YC2SOR7SYC5SAOPQJNAYYOIH4ZOZZ",
+  "id": "5a3f824013e947e9b0e9b9c9d2fa8196220404a8e9d049de819a60ad46848e95",
+  "asset": "XLM",
+  "contract": "CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3",
+  "funding": "76bbc490c11517bcee5b4ca2bced1f8a48b32ecb52ca2b548938588734288180",
+  "network": "stellar:testnet",
+  "rows": [
+    {
+      "recipient": "GA7WODAZT5KGLTHWL5TL7UUGQJQ6OAKHJUJVHLIXN37ITHNCJ7H4BWUQ",
+      "amount": "10000000",
+      "paid": true
+    }
+  ],
+  "remaining": "0",
+  "refunded": "0",
+  "deadline": 1798739756,
+  "checked": 1798653406209,
+  "events": [
+    {
+      "message": "Balances and destinations checked",
+      "time": 1798653356364
+    },
+    {
+      "message": "Fund batch · signed",
+      "time": 1798653379457,
+      "hash": "76bbc490c11517bcee5b4ca2bced1f8a48b32ecb52ca2b548938588734288180"
+    },
+    {
+      "message": "Fund batch · success",
+      "time": 1798653388622,
+      "hash": "76bbc490c11517bcee5b4ca2bced1f8a48b32ecb52ca2b548938588734288180"
+    },
+    {
+      "message": "Worker B found 1 open rows",
+      "time": 1798653391703
+    },
+    {
+      "message": "Payment 1 · signed",
+      "time": 1798653392647,
+      "hash": "1f3f10471dbe6aca3da696bfb7b552a37e6b0f704ffc1b37a473ae54ce47f939"
+    },
+    {
+      "message": "Payment 1 · success",
+      "time": 1798653399865,
+      "hash": "1f3f10471dbe6aca3da696bfb7b552a37e6b0f704ffc1b37a473ae54ce47f939"
+    },
+    {
+      "message": "1 duplicate simulations rejected",
+      "time": 1798653405333
+    },
+    {
+      "message": "All rows paid · balance reconciled",
+      "time": 1798653406209
+    }
+  ]
+}

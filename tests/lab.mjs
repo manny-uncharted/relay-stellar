@@ -44,6 +44,13 @@ try {
       path: ".private/lab" + width + ".png",
       fullPage: true,
     });
+    await run("Results");
+    await button("Verify 32 payouts").waitFor();
+    await check();
+    await p.screenshot({
+      path: ".private/results" + width + ".png",
+      fullPage: true,
+    });
     await run("Recovery");
     await check();
     await p.getByLabel("Batch reference").fill('{"network":"stellar:pubnet"}');
@@ -58,6 +65,9 @@ try {
   await run("Connect Varial");
   await p.getByText("Varial is not connected").waitFor();
   await p.setViewportSize({ width: 1280, height: 900 });
+  await run("Results");
+  await run("Verify 32 payouts");
+  await until("Verified on Stellar");
   await run("Demo");
   await p.locator("video").evaluate(async (v) => {
     await v.play();

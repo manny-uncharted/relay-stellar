@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { sdpPlan, refreshSDP, reconcile } from "./sdp.mjs";
 import { parseArgs } from "node:util";
 import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { Address } from "@stellar/stellar-sdk";
@@ -19,6 +20,8 @@ Usage: relay COMMAND [FILE] [OPTIONS]
   init                           Create isolated Friendbot test accounts here
   plan CSV --id HEX --out FILE   Plan test XLM from recipient,xlm CSV
   plan-usdc CSV --id HEX --out FILE   Plan test USDC from recipient,usdc CSV
+  sdp-plan IDS --out PLAN         Import never-submitted canceled SDP payments
+  sdp-reconcile PLAN --out FILE  Join current SDP status to live Stellar rows
   fund PLAN --confirm CHECKSUM   Fund exactly the reviewed rows for 24 hours
   status FILE                    Read live rows and outstanding balance
   execute FILE                   Settle open rows with A
@@ -38,6 +41,8 @@ const commands = {
   init: [],
   plan: ["id", "out"],
   "plan-usdc": ["id", "out"],
+  "sdp-plan": ["out"],
+  "sdp-reconcile": ["out"],
   fund: ["confirm"],
   status: [],
   execute: [],
@@ -119,6 +124,14 @@ async function main() {
     }
     return emit("Testnet ready", info);
   }
+  if (cmd === "sdp-plan") {
+    const plan = await sdpPlan(
+      key("owner", false).publicKey(),
+      JSON.parse(limited(path)),
+    );
+    write(v.out, plan);
+    return emit("Review canceled SDP handoff", plan);
+  }
   const m = JSON.parse(limited(path)),
     ref = validateRef(m);
   if (cmd === "fund") {
@@ -145,6 +158,7 @@ async function main() {
       compareRows(plan.rows, state.rows);
       return emit("Already funded. No submission made", { ...ref, ...state });
     }
+    if (plan.sdp !== undefined) await refreshSDP(plan);
     await fundRows(
       owner,
       ref,
@@ -165,6 +179,13 @@ async function main() {
   if (cmd === "verify") return run(cmd, m, emit);
   const state = await inspect(ref);
   if (m.rows !== undefined) compareRows(m.rows, state.rows);
+  if (cmd === "sdp-reconcile") {
+    if (!m.sdp || !m.checksum) throw Error("Expected SDP plan");
+    const fresh = await refreshSDP(checkPlan(m, m.checksum));
+    const report = reconcile(fresh, state);
+    write(v.out, report);
+    return emit("Reconciled canceled SDP records", report);
+  }
   if (cmd === "status" || cmd === "export") {
     const snapshot = { ...ref, ...state };
     if (cmd === "export") write(v.out, snapshot);

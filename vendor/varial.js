@@ -40,7 +40,9 @@ export class VarialModule {
       if (params?.skipRequestAccess !== true) {
         const requestAccessResult = await requestAccess();
         if (requestAccessResult.error)
-          return Promise.reject(parseError(requestAccessResult.error));
+          throw new Error(
+            requestAccessResult.error.message || "Wallet access declined",
+          );
       }
       const { address, error } = await getAddress();
       if (error) return Promise.reject(error);

@@ -11,7 +11,10 @@
     "build": "next build --webpack",
     "start": "node server.mjs",
     "typecheck": "tsc --noEmit",
-    "site": "node scripts/worker.mjs && NEXT_PUBLIC_PAGES=yes next build --webpack"
+    "site": "node scripts/worker.mjs && NEXT_PUBLIC_PAGES=yes next build --webpack",
+    "bench": "node scripts/benchmark.mjs",
+    "check": "npm test && npm run typecheck && npm run build && cargo fmt --check && cargo test --locked && cargo test --locked --features usdc && npm run site",
+    "test:sdp": "sh scripts/sdp-integration.sh"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "5.3.1",
@@ -45,7 +48,8 @@
     "README.md",
     "LICENSE",
     "SECURITY.md",
-    "usdc.json"
+    "usdc.json",
+    "sdp.mjs"
   ],
   "devDependencies": {
     "@ffmpeg-installer/ffmpeg": "1.1.0",

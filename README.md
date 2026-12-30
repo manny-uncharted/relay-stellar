@@ -4,6 +4,12 @@
 
 **What happens if the payroll server dies between submitting a transfer and receiving its receipt?** Relay lets an independent executor read a prefunded payout list on Stellar and finish just the open rows. The executor needs its own fee account and the public batch reference. It never needs the original payroll key or payment database.
 
+### Check the results
+
+- **Crash recovery.** We killed the first worker immediately after submission. A second signer finished all 4, 8 and 32 payouts in 23.194, 52.830 and 190.105 seconds respectively, measured from process exit to the final read. Across those three testnet runs, all 44 duplicate simulations were rejected. [Measurements, fees and receipts](BENCHMARKS.md) · [Browser verification](https://manny-uncharted.github.io/relay-stellar/#results)
+- **Stellar Disbursement Platform.** The CLI imports canceled instructions with no submission history and reconciles them against Soroban. We exercised the upstream SDP 7.2.0 payment handler with synthetic records and settled 3.75 test XLM. [Reproduce the handoff](SDP.md) · [Reconciliation report](evidence/sdp/report.json)
+- **Wallet signing.** A disposable Varial 5.55.0 wallet signed a one-recipient batch through the local static build. A separate worker paid 1 test XLM. [Funding](https://stellar.expert/explorer/testnet/tx/76bbc490c11517bcee5b4ca2bced1f8a48b32ecb52ca2b548938588734288180) · [Settlement](https://stellar.expert/explorer/testnet/tx/1f3f10471dbe6aca3da696bfb7b552a37e6b0f704ffc1b37a473ae54ce47f939) · [Wallet record](evidence/varial.json)
+
 ### Try it in two minutes
 
 Open the public lab and choose **Worker crash → Run experiment**. No wallet or account needed. The initial record is a labelled historical example. A fresh run creates a disposable treasury, two fee accounts and four recipients. Worker A submits the first transfer and terminates before checking the receipt. B checks that transaction, reads the contract, and finishes the batch. Look for 4/4 paid, zero remaining and four rejected replay simulations. Click **Verify live** and download **JSON**. The [caption transcript](scripts/relay.srt) accompanies the video.
@@ -62,6 +68,9 @@ To test with the server running, install Chromium with `npx playwright install c
 ```sh
 npm run verify -- evidence/run.json
 npm run verify -- evidence/USDC-trust.json
+npm run verify -- evidence/benchmarks/32.json
+npm run verify -- evidence/sdp/settled.json
+npm run verify -- evidence/varial.json
 ```
 
 The verifier reads the deployed contract through Stellar RPC and compares the current rows, amounts in stroops, payment flags, deadline and accounting to the supplied snapshot. It does not authenticate local worker logs or historical transaction hashes. Use the explorer to cross-check those separately.
@@ -89,6 +98,23 @@ npm test
 Run `node tests/live.mjs` in a separate fresh checkout for a new testnet crash, race, recovery and replay run. It replaces the local active batch pointer and saves .private/run.json. To deploy a separate testnet instance after building the default XLM target in a disposable checkout, run `node --input-type=module -e "import {init,deploy} from './stellar.mjs'; await init(); await deploy()"`. This replaces deployment.json.
 
 The contract stores up to 32 immutable obligations per owner and batch ID in one persistent record. Each index maps to one bit. Settlement updates the bit and balance and invokes the pinned asset contract atomically. Transfer failure rolls the update back. The owner can reclaim outstanding funds after expiry. The demo uses 24 hours. The contract caps deadlines at seven days.
+
+### Local release checks
+
+Run `npm run check` for Node tests, type checking, the Next.js server build, Rust formatting and both asset test suites, then the static export. Run `npm run test:sdp` separately with the [SDP prerequisites](SDP.md). Neither check initiates a payout.
+
+The [optional extension test](tests/varial.mjs) uses a fresh Playwright profile, accepts the wallet terms on your behalf, creates a disposable account and signs 1 test XLM to a fixed test recipient. Run only if you have reviewed and agreed to the [Varial terms](https://varialwallet.com/terms). Use an unpacked copy of the [official extension](https://chromewebstore.google.com/detail/varial-wallet/bcacfldlkkdogcmkkibnjlakofdplcbk) version 5.55.0. Never supply a wallet profile or seed phrase. This test covers desktop XLM funding and settlement. It does not cover USDC signing or expired refunds.
+
+```sh
+npm run site
+npx playwright install chromium
+mkdir -p .private/web
+cp -R .next-site/. .private/web/relay-stellar/
+python3 -m http.server 4319 --bind 127.0.0.1 --directory .private/web
+# In a second terminal from the repository root
+VARIAL_EXTENSION_PATH=/path/to/unpacked-extension VARIAL_TERMS_ACCEPTED=yes node tests/varial.mjs
+npm run verify -- .private/varial-result.json
+```
 
 ## Boundaries
 

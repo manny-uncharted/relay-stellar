@@ -1,0 +1,382 @@
+{
+  "network": "stellar:testnet",
+  "contract": "CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3",
+  "owner": "GAWHLBT3ZRS2PD5AYW6AMR72CZDVZX5CQKUXM4OECDTO5XLMGM67IHPX",
+  "id": "b44c1fc658d778a74aa99794260a65e17b50bd21baaf4de3962d2ae99e46a7c7",
+  "rows": [
+    {
+      "recipient": "GA7WODAZT5KGLTHWL5TL7UUGQJQ6OAKHJUJVHLIXN37ITHNCJ7H4BWUQ",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBDVWZVJH7RNR3CBNE5NFSWLX2H4GGHG6QKVWKM5VU4ZI5CV63CEUVVA",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GC3IERZY35ZKK6BMK7PBX5EENOJF2MOGAXQ36ENF5OQ235HIT66UWZ4Y",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDRW3KME4UB4QTFOYK3XF55QKS2DYBKFEEVO37YHIQ7NRBTCQ64L4D2W",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GCVI7IXCX2AP5MEOOBZN5JYFWPPQ4CTJ2D7PG7RJ653YUPR3Q2VCBK6G",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDMDZMKJYC5YCGND4YOC5YVXZIUUTEBFMHGDHFDPRRYVABTBHYRRJOGC",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GA5FC4MX7J6W6HRQCGQ6CHPXX7NFQN2LYQ2INI7V2GU4DKG32YDFSYV7",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GCMZYBLTF2SH2LMDQ3WJZTAVNAXZ7MOFDCFXEYTCXE2PV2HLFS4XBKH4",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GABPLOBEBDKYP7SUCT33GOJN2GCYPUE7KAPGLISGW3YJEZSS4HLPL262",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBPTR4RTT3IQFQXBHAE3YUW7NKIFCCBIQUCV7R7ZPXAMNCONZYJSPRVO",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDUH5EPMEBPTX7IEAI2KZCVKWEQV5HFPHQ73X3MZFPTIBFCGKIYWMHRH",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GC5WJFE3VRU5V4IATJVMJZJQ3YFAV535SJCO25AMUH4WW2IL56NJJAU2",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GCFIH2MTGMFT3MXLZ6UURLTPZV4ZWJTZTQD5EQYA5XEKJCNF7UPBBG5O",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBT7INW4RERX4N4G7PU5R3L6R44PGRPYW5K2ZO2VOIXHDUVEWIRJ5GSU",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBGKASUILDMJBK6F4WIMTB6HEHPFU46Y75LIKJRI5H5B2XAPE4FZSE6J",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GAVSJGQPAYL33K4JREO63ILLSEHRHWLMVI3ZH646DSJJCM4FTKGJIWVV",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBJPE275BZGIOTI2F7HOTJN6EV2N5TYZWKPVHSJHPPORNCPHNMKSNTL3",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GB7TMEKLURHIE4U6Z767M7VN245ZHGN672XAZBGRHJ3BVLFQEUBANUJG",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDK6NCKNEX6BBYTYBOGIKYF3WDKK5LZ7KOXX2CRWSD6W7D4M5QQYERWH",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBGLHAFZSUCLE6VLTXN3MKOAJYRXWDJGSDZRWT54UUEJLSWL6JA2QJKN",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GAM7JW6KUQ4CE4K3ZNUG75X5TTTC65JDOMDD5IAUUCASAJDDWO57CZEO",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDGOIDBK7AJVYAYJHWC5B264T76FQCK6WDWDGPCFBPYZU2A6LFWBF6WE",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBBO65VWMYCAD5R2LI3FRSQ6JBRERSWBRUN2XAZTEMNKKR6P7CNYS4QL",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GCD7PNZIYETVO4TQMPNJXOBP2XUI2ZGQLLEDQMNEUTG3S2C7HLLUXJBY",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDFV4QRFXFTOV4QY2APMESWED6VRHHGXVMJ4G6IJZUAN2SCIPV6WBCZU",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDP7HW57N3NL4XAX75Q6TLALLFBKN3W76MJKWSPKTV4U6YBDBWK3LWVM",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDOEM33WDWVWJVOZEOAPMWBTZG5MRHMXXSIFQSL6C4JKB7YTIZ3VXK5B",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBIYLJ2OMBJUBJUSSTFCBBTF6ML3AEPCBQ5FYTJJLCMR4VKLP7OFHWLA",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GA2AGM6DYF23BQPBAGVYH4MDVPG2HSEU63G7WRUZFNGPXNZI3IRZSSYN",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GCNBHMCEAIFU46IO4PYH7SCCQAJNWDSNUERL54UENFINF5GRN7GLZUGF",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GD6WOOKHO2BPGVIKX3J37TXKKXWCG63UMOTTAYTEL6YTWOBGUZID3JO3",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDORFFQLKKG6T4IQKGHHNBKH4QYQPLCRDQ3LFH56ZUZK3FSBZTVVMTWV",
+      "amount": "10000000",
+      "paid": true
+    }
+  ],
+  "remaining": "0",
+  "refunded": "0",
+  "deadline": 1798736818,
+  "funding": "1c7a8d07b77b3ee618d3d6b4891f6595f29cc716f5d415306deec46ee0f831d6",
+  "started": "2026-12-30T17:06:58.800Z",
+  "setup": "3bb6efebcf992376837812cc9c12ca1d53eb6af3f5d55fcd9f12fde2faf7c17c",
+  "workerA": "GDOZC4V2XE4REXZKBRS6FYKROVLGNGBZ2SBNNVTZJP4244AMVWQJTZ62",
+  "workerB": "GALERJ5HUKFCOGDCD3RBUBYJ4GKGUID3NWZJUIVVGBICHTV5AEAGIANN",
+  "fundingMs": 4702,
+  "confirmationMs": 3800,
+  "workerBMs": 186306,
+  "recoveryMs": 190105,
+  "rejected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "feeStroops": "1065523",
+  "fundReceipt": {
+    "hash": "1c7a8d07b77b3ee618d3d6b4891f6595f29cc716f5d415306deec46ee0f831d6",
+    "ledger": 6525352,
+    "feeStroops": "737555"
+  },
+  "payments": [
+    {
+      "hash": "4279c4eb288c25daed8b249ada3ebd0805c6ac769eee5c0b5eea5c1772aca2f2",
+      "ledger": 6525354,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "171d84678db02dc8485a5fb506335a57419f5386379ddf5c0e2bac3db3cd6791",
+      "ledger": 6525355,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "e55e05226590bbf7a2e537609c78bbc7095ebe1b6da44a45c9c714aa1ca10f39",
+      "ledger": 6525356,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "3289a22fd5113009db6401d937768fc370c4b41134d018e6f80efaf20dccf351",
+      "ledger": 6525357,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "1146c551c3b3556af3c6fbadfe732d71b81ba4424c7bb85e05a49d18c09a93d3",
+      "ledger": 6525358,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "d3adfbe2ad077ca4d9fc0a23574fe12bf266f4689bd8eee2a7a568f770240aa8",
+      "ledger": 6525359,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "2c771fe62bfffb55792bb588e33cb180aede22c48371dfd413b23df9d8f48b41",
+      "ledger": 6525360,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "bf60bb3bdc0b19216a58342dbf7d9e106e4a5a2ffd3ec4f806831ff7f3c3f6ff",
+      "ledger": 6525361,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "a1ae03453542103b2b81ba86aaccf13a6c01c7f116b00f2e052d403546923143",
+      "ledger": 6525362,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "cf6781029a6b6cf4bdc07082c148fb5fa828f6baf6e998992657592f9264ab45",
+      "ledger": 6525363,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "09e2bed6d700f7ee23212f5270e0e44bd51a3aa1747c4436dd1ee56879a631c6",
+      "ledger": 6525364,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "c4ee2b2b887dfab0f0fbcc363d74b9f767159443d7a6611b88c21cc66bc78ffa",
+      "ledger": 6525365,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "6bf7785d452eb2d17c1fea3180db98517a87d27715416c97b6159f9c035d437a",
+      "ledger": 6525366,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "f302436dbb4071ed3d74a4b00d36bac09a564a55bfdde06188f3aa83389eb155",
+      "ledger": 6525367,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "9860f3d49edd86a60bfeb42f7a80655eae8566564ca9ea8af0a0fa512d26b5dc",
+      "ledger": 6525368,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "1e2a1ac03d86ebab96593d76c8e011937b3be4c6c3f5acef497f4e36e71f906a",
+      "ledger": 6525369,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "bbd454c15ddcaa29091f0d729e71524d3430d9c1fc21cd87cc15eee99d4bbdb8",
+      "ledger": 6525370,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "aa2d4981d71153ccca553044124642b983ba90c15f076df8eaabdf33799fb1fc",
+      "ledger": 6525375,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "6535f3847b8297a6b8e2d430f5105237c4edcf1a3cfe29a825da61e46257a82c",
+      "ledger": 6525376,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "5ac5c8bb58ae84f4c19c89218ba7efe17fdcb5c487c725396f111c0c44a28047",
+      "ledger": 6525378,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "936c0b5ff0a467ca0b43f47b307c20d6d9d3260e9875106e428e4389548d99b2",
+      "ledger": 6525380,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "37cfe27bb6a2083a11840461c6d115e16de9acbcbb90e47b26b9766c91f17a76",
+      "ledger": 6525381,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "69c63ef65277e2b102d36aba38f3d1aff1170d818e5b40c40b946eaf1354b19b",
+      "ledger": 6525382,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "a0c371fffd4c471c0b60b760ed3a52ed8ab8a23053a8a759d7f55639f0456793",
+      "ledger": 6525383,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "876db077b14a2ed78fa76f279e5d7276411f96a37a163a197e2c5584d7d4c4a3",
+      "ledger": 6525384,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "6db453a3d8e5e3ba206aa249fc7fe517b4171a9d0aac24238d4ac582ea18e64e",
+      "ledger": 6525385,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "234a94fc66ce6d9d62290f0635ab6c025a457ff596dbadf86236a0f64a69ce43",
+      "ledger": 6525386,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "95f9454e110c6b916e728cea8752908b02d37423f80b254174d38ff4f4835338",
+      "ledger": 6525387,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "6551cfc79c240e9cf0591a46ce5b37248ef282f0949f97a1bfbc2ef2a57e5a55",
+      "ledger": 6525388,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "47d6a4f153efef1b1554d755fc950b753d0ddb442c5f145857b835b6b3ea32d6",
+      "ledger": 6525389,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "3a7d65f3a81b081ee66a0d677890b1dd24c6f6b78c51ce5616cbd983240c683f",
+      "ledger": 6525390,
+      "feeStroops": "10249"
+    },
+    {
+      "hash": "f434846822a96b75de927143416a26c773af18fc0aa3d2bc8242ce1aca34c973",
+      "ledger": 6525391,
+      "feeStroops": "10249"
+    }
+  ]
+}

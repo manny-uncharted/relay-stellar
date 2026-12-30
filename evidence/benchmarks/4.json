@@ -1,0 +1,74 @@
+{
+  "network": "stellar:testnet",
+  "contract": "CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3",
+  "owner": "GAWHLBT3ZRS2PD5AYW6AMR72CZDVZX5CQKUXM4OECDTO5XLMGM67IHPX",
+  "id": "543e0b875a4e73ce0562b03a2ff9ab8ea984f470c7c1fc36eca41474123a15a1",
+  "rows": [
+    {
+      "recipient": "GA7WODAZT5KGLTHWL5TL7UUGQJQ6OAKHJUJVHLIXN37ITHNCJ7H4BWUQ",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBDVWZVJH7RNR3CBNE5NFSWLX2H4GGHG6QKVWKM5VU4ZI5CV63CEUVVA",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GC3IERZY35ZKK6BMK7PBX5EENOJF2MOGAXQ36ENF5OQ235HIT66UWZ4Y",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDRW3KME4UB4QTFOYK3XF55QKS2DYBKFEEVO37YHIQ7NRBTCQ64L4D2W",
+      "amount": "10000000",
+      "paid": true
+    }
+  ],
+  "remaining": "0",
+  "refunded": "0",
+  "deadline": 1798736712,
+  "funding": "bf5abab12ddc60b6e462f1a9c18e5307ce7408bd6b8e13fb9c15e43203f9aa98",
+  "started": "2026-12-30T17:05:12.996Z",
+  "setup": "3bb6efebcf992376837812cc9c12ca1d53eb6af3f5d55fcd9f12fde2faf7c17c",
+  "workerA": "GDOZC4V2XE4REXZKBRS6FYKROVLGNGBZ2SBNNVTZJP4244AMVWQJTZ62",
+  "workerB": "GALERJ5HUKFCOGDCD3RBUBYJ4GKGUID3NWZJUIVVGBICHTV5AEAGIANN",
+  "fundingMs": 5162,
+  "confirmationMs": 2620,
+  "workerBMs": 20574,
+  "recoveryMs": 23194,
+  "rejected": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "feeStroops": "185927",
+  "fundReceipt": {
+    "hash": "bf5abab12ddc60b6e462f1a9c18e5307ce7408bd6b8e13fb9c15e43203f9aa98",
+    "ledger": 6525331,
+    "feeStroops": "150679"
+  },
+  "payments": [
+    {
+      "hash": "8a2fdb614d96a6a4fda5f167fc07d3250574138acaec9477a892672c32d88a04",
+      "ledger": 6525332,
+      "feeStroops": "8812"
+    },
+    {
+      "hash": "cc6b22cc7e59a67cf0f10ff651ec5d2ba002525448dcd7cd152c6645bdac6af0",
+      "ledger": 6525334,
+      "feeStroops": "8812"
+    },
+    {
+      "hash": "c2deff69daa1251f902b49ac221f237a7598d9fa6ea0b4ed4d73eae3b5546b6d",
+      "ledger": 6525335,
+      "feeStroops": "8812"
+    },
+    {
+      "hash": "7c8d945b49e562145a4145c5a48e15e180ce68884c59730d4abf95255efef138",
+      "ledger": 6525336,
+      "feeStroops": "8812"
+    }
+  ]
+}

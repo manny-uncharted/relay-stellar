@@ -1,0 +1,5 @@
+{"message":"Recovered from Stellar","outstanding":2}
+{"message":"Submitted","index":0,"hash":"b584a8c060eea8aa911ef068bf05ce1baf35c64573b0bbd24fb1bd7dd01ee47b"}
+{"message":"Confirmed","index":0,"hash":"b584a8c060eea8aa911ef068bf05ce1baf35c64573b0bbd24fb1bd7dd01ee47b","ledger":6525895,"value":null}
+{"message":"Submitted","index":1,"hash":"172d234a70e75b9272273f83b2c0ed3aa5ecc06e4c4f8452f02371f719610506"}
+{"message":"Confirmed","index":1,"hash":"172d234a70e75b9272273f83b2c0ed3aa5ecc06e4c4f8452f02371f719610506","ledger":6525897,"value":null}

@@ -1,0 +1,118 @@
+{
+  "network": "stellar:testnet",
+  "contract": "CDAKWKA3W26IQ5GURTTB6Z2MXMJDL2NPDSPRTBBM6AD3MENBR7NDGGD3",
+  "owner": "GAWHLBT3ZRS2PD5AYW6AMR72CZDVZX5CQKUXM4OECDTO5XLMGM67IHPX",
+  "id": "49c08b0b4df819f75ef9e230ae2c324fd7d1f7b1405bbbf3fe95fa2545dc6a51",
+  "rows": [
+    {
+      "recipient": "GA7WODAZT5KGLTHWL5TL7UUGQJQ6OAKHJUJVHLIXN37ITHNCJ7H4BWUQ",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GBDVWZVJH7RNR3CBNE5NFSWLX2H4GGHG6QKVWKM5VU4ZI5CV63CEUVVA",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GC3IERZY35ZKK6BMK7PBX5EENOJF2MOGAXQ36ENF5OQ235HIT66UWZ4Y",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDRW3KME4UB4QTFOYK3XF55QKS2DYBKFEEVO37YHIQ7NRBTCQ64L4D2W",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GCVI7IXCX2AP5MEOOBZN5JYFWPPQ4CTJ2D7PG7RJ653YUPR3Q2VCBK6G",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GDMDZMKJYC5YCGND4YOC5YVXZIUUTEBFMHGDHFDPRRYVABTBHYRRJOGC",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GA5FC4MX7J6W6HRQCGQ6CHPXX7NFQN2LYQ2INI7V2GU4DKG32YDFSYV7",
+      "amount": "10000000",
+      "paid": true
+    },
+    {
+      "recipient": "GCMZYBLTF2SH2LMDQ3WJZTAVNAXZ7MOFDCFXEYTCXE2PV2HLFS4XBKH4",
+      "amount": "10000000",
+      "paid": true
+    }
+  ],
+  "remaining": "0",
+  "refunded": "0",
+  "deadline": 1798736749,
+  "funding": "2412bc9920fd7792dee2b9f9fea9aab829d5658900f02c6ada00fff37a67aa80",
+  "started": "2026-12-30T17:05:49.651Z",
+  "setup": "3bb6efebcf992376837812cc9c12ca1d53eb6af3f5d55fcd9f12fde2faf7c17c",
+  "workerA": "GDOZC4V2XE4REXZKBRS6FYKROVLGNGBZ2SBNNVTZJP4244AMVWQJTZ62",
+  "workerB": "GALERJ5HUKFCOGDCD3RBUBYJ4GKGUID3NWZJUIVVGBICHTV5AEAGIANN",
+  "fundingMs": 3526,
+  "confirmationMs": 1815,
+  "workerBMs": 51015,
+  "recoveryMs": 52830,
+  "rejected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "feeStroops": "306654",
+  "fundReceipt": {
+    "hash": "2412bc9920fd7792dee2b9f9fea9aab829d5658900f02c6ada00fff37a67aa80",
+    "ledger": 6525338,
+    "feeStroops": "234518"
+  },
+  "payments": [
+    {
+      "hash": "4afa833774cf2d901aff15c1d846c6bbaa153d8347b47cd7c1a76b7384295e08",
+      "ledger": 6525339,
+      "feeStroops": "9017"
+    },
+    {
+      "hash": "c2804fd60fde714c808eb19e783bfea44f29d5a5f9da717e530c894cbd113bdf",
+      "ledger": 6525340,
+      "feeStroops": "9017"
+    },
+    {
+      "hash": "a4a4b80058a9a72819234297a1c2d20f227008b70f7addf38c4c0d3c5d092876",
+      "ledger": 6525341,
+      "feeStroops": "9017"
+    },
+    {
+      "hash": "cf76972cdb4b15cb5073bdc8451bc239a4e820e081021eb809899449ace46e04",
+      "ledger": 6525342,
+      "feeStroops": "9017"
+    },
+    {
+      "hash": "4fcc83d30b1d761fc363f39f2616f99c729a559d47df212be3672d9be3ae2055",
+      "ledger": 6525344,
+      "feeStroops": "9017"
+    },
+    {
+      "hash": "5d539a11ae63bf4794319dcb918c1eb6b2bd5a0d53bb67312348257f1a43b7ea",
+      "ledger": 6525347,
+      "feeStroops": "9017"
+    },
+    {
+      "hash": "0ba21ee5e1b41fe7935330457511f7c4bf3d700a7a9f621ca4f70896465fe234",
+      "ledger": 6525348,
+      "feeStroops": "9017"
+    },
+    {
+      "hash": "24217cc89212a630baeedbc0ac320664c1ef16aca76540bce0dc17e2ea165efd",
+      "ledger": 6525349,
+      "feeStroops": "9017"
+    }
+  ]
+}

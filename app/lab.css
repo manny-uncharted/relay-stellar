@@ -217,3 +217,67 @@
     overflow-wrap: anywhere;
   }
 }
+.bench p {
+  max-width: 75ch;
+  line-height: 1.55;
+}
+.runs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 26px 0;
+}
+.runs article {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+}
+.runs h2,
+.handoff h2 {
+  font-size: 1.15rem;
+}
+.runs strong {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.runs dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 6px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  font-size: 14px;
+}
+.runs dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  font-weight: 600;
+}
+.handoff {
+  margin-top: 28px;
+  border-radius: 12px;
+  background: #e9f8ed;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+@media (max-width: 940px) {
+  .runs {
+    grid-template-columns: 1fr;
+  }
+  .runs article {
+    padding: 16px;
+  }
+}
+@media (max-width: 540px) {
+  .lab nav button {
+    padding: 0 4px;
+    font-size: 14px;
+    min-width: 0;
+  }
+}

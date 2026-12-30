@@ -13,6 +13,7 @@ import {
   FileJson,
   RotateCcw,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { RouteMap } from "./route-map";
 import { Batch, Log, Row, amount, short, status, explorer, sum } from "./model";
 import native from "../deployment.json";
@@ -22,6 +23,7 @@ import race from "../evidence/XLM-race.json";
 import trust from "../evidence/USDC-trust.json";
 import expiry from "../evidence/XLM-expiry.json";
 import "./lab.css";
+const Results = dynamic(() => import("./results"));
 const base = "/relay-stellar";
 const repo = "https://github.com/manny-uncharted/relay-stellar";
 const scenarios = [
@@ -101,6 +103,7 @@ export default function Lab() {
     running = useRef(false);
   useEffect(() => {
     if (location.hash === "#demo") tab("Demo");
+    if (location.hash === "#results") tab("Results");
     try {
       const x = JSON.parse(localStorage.getItem("relay.reference") || "null");
       if (x) remember(x);
@@ -137,6 +140,7 @@ export default function Lab() {
   async function link() {
     try {
       fail("");
+      connect("");
       const w = await extension();
       connect((await w.getAddress({})).address);
     } catch (e) {
@@ -316,7 +320,7 @@ export default function Lab() {
           Relay
         </a>
         <nav>
-          {["Lab", "Recovery", "Wallet", "Demo"].map((t) => (
+          {["Lab", "Recovery", "Wallet", "Results", "Demo"].map((t) => (
             <button
               key={t}
               disabled={!!busy}
@@ -333,7 +337,11 @@ export default function Lab() {
                 history.replaceState(
                   null,
                   "",
-                  t === "Demo" ? "#demo" : location.pathname,
+                  t === "Demo"
+                    ? "#demo"
+                    : t === "Results"
+                      ? "#results"
+                      : location.pathname,
                 );
               }}
             >
@@ -355,13 +363,25 @@ export default function Lab() {
                 ? "Recover or verify"
                 : view === "Demo"
                   ? "Watch a real recovery"
-                  : "Wallet payouts"}
+                  : view === "Results"
+                    ? "Recovery benchmarks"
+                    : "Wallet payouts"}
           </h1>
           <a href={repo} target="_blank" rel="noreferrer">
             Source & CLI <ArrowUpRight />
           </a>
         </div>
-        {view === "Demo" ? (
+        {view === "Results" ? (
+          <Results
+            inspect={(record) => {
+              tab("Recovery");
+              reset();
+              history.replaceState(null, "", location.pathname);
+              load(JSON.stringify(record));
+              start("verify", record);
+            }}
+          />
+        ) : view === "Demo" ? (
           <>
             <video
               controls
@@ -483,7 +503,11 @@ export default function Lab() {
                   public.
                 </p>
                 <div className="tools">
-                  <button disabled={!!busy} onClick={link}>
+                  <button
+                    title={wallet || undefined}
+                    disabled={!!busy}
+                    onClick={link}
+                  >
                     <Wallet />
                     {wallet ? short(wallet) : "Connect Varial"}
                   </button>
