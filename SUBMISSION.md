@@ -1,6 +1,6 @@
 # Relay
 
-[Run the public lab](https://manny-uncharted.github.io/relay-stellar/) · [Watch the 75-second demo](https://manny-uncharted.github.io/relay-stellar/relay.mp4) · [Source and setup](https://github.com/manny-uncharted/relay-stellar)
+[Verify the benchmarks in your browser](https://relay-stellar-lab.floweryanole.chatgpt.site/relay-stellar/#results) · [Run the public lab](https://manny-uncharted.github.io/relay-stellar/) · [Watch the 75-second demo](https://manny-uncharted.github.io/relay-stellar/relay.mp4) · [Source and setup](https://github.com/manny-uncharted/relay-stellar)
 
 A payroll worker sends a payment and crashes before it gets a receipt. Should the operator retry? Relay lets a second worker find the answer on Stellar, even without the first worker’s database or the treasury key.
 

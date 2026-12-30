@@ -6,7 +6,7 @@
 
 ### Check the results
 
-- **Crash recovery.** We killed the first worker immediately after submission. A second signer finished all 4, 8 and 32 payouts in 23.194, 52.830 and 190.105 seconds respectively, measured from process exit to the final read. Across those three testnet runs, all 44 duplicate simulations were rejected. [Measurements, fees and receipts](BENCHMARKS.md) · [Browser verification](https://manny-uncharted.github.io/relay-stellar/#results)
+- **Crash recovery.** We killed the first worker immediately after submission. A second signer finished all 4, 8 and 32 payouts in 23.194, 52.830 and 190.105 seconds respectively, measured from process exit to the final read. Across those three testnet runs, all 44 duplicate simulations were rejected. [Measurements, fees and receipts](BENCHMARKS.md) · [Browser verification](https://relay-stellar-lab.floweryanole.chatgpt.site/relay-stellar/#results)
 - **Stellar Disbursement Platform.** The CLI imports canceled instructions with no submission history and reconciles them against Soroban. We exercised the upstream SDP 7.2.0 payment handler with synthetic records and settled 3.75 test XLM. [Reproduce the handoff](SDP.md) · [Reconciliation report](evidence/sdp/report.json)
 - **Wallet signing.** A disposable Varial 5.55.0 wallet signed a one-recipient batch through the local static build. A separate worker paid 1 test XLM. [Funding](https://stellar.expert/explorer/testnet/tx/76bbc490c11517bcee5b4ca2bced1f8a48b32ecb52ca2b548938588734288180) · [Settlement](https://stellar.expert/explorer/testnet/tx/1f3f10471dbe6aca3da696bfb7b552a37e6b0f704ffc1b37a473ae54ce47f939) · [Wallet record](evidence/varial.json)
 

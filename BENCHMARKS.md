@@ -1,6 +1,6 @@
 # Recovery after SIGKILL
 
-[Verify a batch in the browser](https://manny-uncharted.github.io/relay-stellar/#results) · [Benchmark source](scripts/benchmark.mjs)
+[Verify a batch in the browser](https://relay-stellar-lab.floweryanole.chatgpt.site/relay-stellar/#results) · [Benchmark source](scripts/benchmark.mjs)
 
 On December 30, 2026, we ran one sequential XLM payout per batch size on Stellar testnet. Every recipient was owed 1 test XLM. Worker A submitted row zero and was killed with SIGKILL on its submission event. The controller polled the public hash until success. A separate Node process with signer B read the contract and paid rows 1 through N−1. Each run ended with no outstanding or refunded balance.
 
